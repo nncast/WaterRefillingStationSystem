@@ -57,9 +57,12 @@ Partial Class A5_Delivery
         Me.dstat = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.orders = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ShapeContainer2 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
+        Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel2.SuspendLayout()
         Me.Panel1.SuspendLayout()
+        Me.pnlbuttons.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlbuttons.SuspendLayout()
+        Me.Panel3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel3.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -78,6 +81,7 @@ Partial Class A5_Delivery
         '
         'Label5
         '
+        Me.Label5.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label5.AutoSize = True
         Me.Label5.BackColor = System.Drawing.Color.White
         Me.Label5.ForeColor = System.Drawing.Color.RoyalBlue
@@ -89,6 +93,7 @@ Partial Class A5_Delivery
         '
         'Label2
         '
+        Me.Label2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label2.AutoSize = True
         Me.Label2.BackColor = System.Drawing.Color.White
         Me.Label2.Font = New System.Drawing.Font("Segoe UI", 13.8!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -101,6 +106,7 @@ Partial Class A5_Delivery
         '
         'lvreadyorders
         '
+        Me.lvreadyorders.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lvreadyorders.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.lvreadyorders.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.oid, Me.custname, Me.custadd, Me.orddate, Me.totalamount, Me.balance})
         Me.lvreadyorders.FullRowSelect = True
@@ -197,6 +203,7 @@ Partial Class A5_Delivery
         '
         'txtsearchready
         '
+        Me.txtsearchready.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtsearchready.BackColor = System.Drawing.Color.FromArgb(CType(CType(237, Byte), Integer), CType(CType(243, Byte), Integer), CType(CType(254, Byte), Integer))
         Me.txtsearchready.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtsearchready.Location = New System.Drawing.Point(901, 14)
@@ -206,6 +213,7 @@ Partial Class A5_Delivery
         '
         'ShapeContainer1
         '
+        Me.ShapeContainer1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ShapeContainer1.Location = New System.Drawing.Point(0, 0)
         Me.ShapeContainer1.Margin = New System.Windows.Forms.Padding(0)
         Me.ShapeContainer1.Name = "ShapeContainer1"
@@ -341,6 +349,7 @@ Partial Class A5_Delivery
         '
         'lvdeliveries
         '
+        Me.lvdeliveries.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lvdeliveries.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.lvdeliveries.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.deliveryid, Me.user, Me.delidate, Me.dstat, Me.orders})
         Me.lvdeliveries.FullRowSelect = True
@@ -381,6 +390,7 @@ Partial Class A5_Delivery
         '
         'ShapeContainer2
         '
+        Me.ShapeContainer2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ShapeContainer2.Location = New System.Drawing.Point(0, 0)
         Me.ShapeContainer2.Margin = New System.Windows.Forms.Padding(0)
         Me.ShapeContainer2.Name = "ShapeContainer2"

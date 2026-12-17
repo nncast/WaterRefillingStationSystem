@@ -42,6 +42,7 @@ Partial Class AdminDashboard
         Me.lblempname = New System.Windows.Forms.Label()
         Me.lbltime = New System.Windows.Forms.Label()
         Me.pnlform = New System.Windows.Forms.Panel()
+        Me.Panel1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.Panel1.SuspendLayout()
         CType(Me.picmwrs, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
@@ -236,6 +237,7 @@ Partial Class AdminDashboard
         '
         'lblempname
         '
+        Me.lblempname.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblempname.BackColor = System.Drawing.Color.Transparent
         Me.lblempname.Font = New System.Drawing.Font("Segoe UI", 13.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblempname.ForeColor = System.Drawing.Color.MidnightBlue
@@ -248,6 +250,7 @@ Partial Class AdminDashboard
         '
         'lbltime
         '
+        Me.lbltime.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lbltime.BackColor = System.Drawing.Color.Transparent
         Me.lbltime.Font = New System.Drawing.Font("Segoe UI", 13.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lbltime.ForeColor = System.Drawing.Color.MidnightBlue
@@ -260,6 +263,7 @@ Partial Class AdminDashboard
         '
         'pnlform
         '
+        Me.pnlform.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlform.BackColor = System.Drawing.Color.RoyalBlue
         Me.pnlform.Location = New System.Drawing.Point(347, 125)
         Me.pnlform.Name = "pnlform"
@@ -279,7 +283,7 @@ Partial Class AdminDashboard
         Me.Controls.Add(Me.lbltitle)
         Me.Controls.Add(Me.Panel1)
         Me.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Sizable
         Me.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.Name = "AdminDashboard"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen

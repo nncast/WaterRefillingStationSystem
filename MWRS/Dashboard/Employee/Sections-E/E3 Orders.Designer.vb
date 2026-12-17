@@ -43,12 +43,14 @@ Partial Class E3_Orders
         Me.btnnew = New System.Windows.Forms.Button()
         Me.btnpayment = New System.Windows.Forms.Button()
         Me.btnNext = New System.Windows.Forms.Button()
+        Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel2.SuspendLayout()
         Me.pnlbuttons.SuspendLayout()
         Me.SuspendLayout()
         '
         'btnchangestatus
         '
+        Me.btnchangestatus.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnchangestatus.BackColor = System.Drawing.Color.White
         Me.btnchangestatus.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
         Me.btnchangestatus.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -93,6 +95,7 @@ Partial Class E3_Orders
         '
         'lvorders
         '
+        Me.lvorders.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lvorders.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.lvorders.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.id, Me.cid, Me.cname, Me.otype, Me.totalamount, Me.paidamount, Me.custbalance, Me.paystatus, Me.user, Me.odate})
         Me.lvorders.FullRowSelect = True
@@ -157,6 +160,7 @@ Partial Class E3_Orders
         '
         'ShapeContainer1
         '
+        Me.ShapeContainer1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ShapeContainer1.Location = New System.Drawing.Point(0, 0)
         Me.ShapeContainer1.Margin = New System.Windows.Forms.Padding(0)
         Me.ShapeContainer1.Name = "ShapeContainer1"
@@ -199,6 +203,7 @@ Partial Class E3_Orders
         '
         'btnpayment
         '
+        Me.btnpayment.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnpayment.BackColor = System.Drawing.Color.White
         Me.btnpayment.FlatAppearance.BorderColor = System.Drawing.Color.LimeGreen
         Me.btnpayment.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -212,6 +217,7 @@ Partial Class E3_Orders
         '
         'btnNext
         '
+        Me.btnNext.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnNext.BackColor = System.Drawing.Color.RoyalBlue
         Me.btnNext.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
         Me.btnNext.FlatStyle = System.Windows.Forms.FlatStyle.Flat

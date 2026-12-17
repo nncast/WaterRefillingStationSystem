@@ -85,6 +85,7 @@ Partial Class DlgUnassignedOrders
         '
         'lvreadyorders
         '
+        Me.lvreadyorders.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lvreadyorders.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.lvreadyorders.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.oid, Me.custname, Me.custadd, Me.orddate, Me.totalamount, Me.balance})
         Me.lvreadyorders.FullRowSelect = True
@@ -154,9 +155,9 @@ Partial Class DlgUnassignedOrders
         Me.Controls.Add(Me.lvreadyorders)
         Me.Controls.Add(Me.TableLayoutPanel1)
         Me.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Sizable
         Me.Margin = New System.Windows.Forms.Padding(4, 6, 4, 6)
-        Me.MaximizeBox = False
+        Me.MaximizeBox = True
         Me.MinimizeBox = False
         Me.Name = "DlgUnassignedOrders"
         Me.ShowInTaskbar = False

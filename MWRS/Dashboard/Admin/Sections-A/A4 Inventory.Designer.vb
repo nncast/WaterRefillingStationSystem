@@ -44,6 +44,7 @@ Partial Class A4_Inventory
         Me.btntransaction = New System.Windows.Forms.Button()
         Me.btnunits = New System.Windows.Forms.Button()
         Me.btnservices = New System.Windows.Forms.Button()
+        Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel2.SuspendLayout()
         Me.pnlbuttons.SuspendLayout()
         Me.SuspendLayout()
@@ -81,6 +82,7 @@ Partial Class A4_Inventory
         '
         'lvproducts
         '
+        Me.lvproducts.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lvproducts.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.lvproducts.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.id, Me.pname, Me.category, Me.price, Me.unit, Me.stockqty, Me.reorderlevel, Me.status})
         Me.lvproducts.FullRowSelect = True
@@ -136,6 +138,7 @@ Partial Class A4_Inventory
         '
         'ShapeContainer1
         '
+        Me.ShapeContainer1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ShapeContainer1.Location = New System.Drawing.Point(0, 0)
         Me.ShapeContainer1.Margin = New System.Windows.Forms.Padding(0)
         Me.ShapeContainer1.Name = "ShapeContainer1"
@@ -205,6 +208,7 @@ Partial Class A4_Inventory
         '
         'btncategories
         '
+        Me.btncategories.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btncategories.BackColor = System.Drawing.Color.White
         Me.btncategories.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
         Me.btncategories.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -218,6 +222,7 @@ Partial Class A4_Inventory
         '
         'btntransaction
         '
+        Me.btntransaction.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btntransaction.BackColor = System.Drawing.Color.White
         Me.btntransaction.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
         Me.btntransaction.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -231,6 +236,7 @@ Partial Class A4_Inventory
         '
         'btnunits
         '
+        Me.btnunits.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnunits.BackColor = System.Drawing.Color.White
         Me.btnunits.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
         Me.btnunits.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -244,6 +250,7 @@ Partial Class A4_Inventory
         '
         'btnservices
         '
+        Me.btnservices.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnservices.BackColor = System.Drawing.Color.White
         Me.btnservices.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
         Me.btnservices.FlatStyle = System.Windows.Forms.FlatStyle.Flat

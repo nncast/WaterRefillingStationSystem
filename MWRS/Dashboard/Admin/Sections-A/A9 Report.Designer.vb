@@ -66,6 +66,7 @@ Partial Class A9_Report
         '
         'crViewer
         '
+        Me.crViewer.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.crViewer.ActiveViewIndex = -1
         Me.crViewer.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.crViewer.Cursor = System.Windows.Forms.Cursors.Default

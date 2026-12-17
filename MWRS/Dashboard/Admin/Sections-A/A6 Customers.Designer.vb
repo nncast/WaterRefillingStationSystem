@@ -44,6 +44,7 @@ Partial Class A6_Customer
         Me.btnadjustbalance = New System.Windows.Forms.Button()
         Me.btnAddress = New System.Windows.Forms.Button()
         Me.pnlbuttons.SuspendLayout()
+        Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel2.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -146,6 +147,7 @@ Partial Class A6_Customer
         '
         'lvcustomers
         '
+        Me.lvcustomers.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lvcustomers.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.lvcustomers.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.id, Me.fname, Me.brgy, Me.purok, Me.phonenumber, Me.notes, Me.balance})
         Me.lvcustomers.FullRowSelect = True
@@ -196,6 +198,7 @@ Partial Class A6_Customer
         '
         'ShapeContainer1
         '
+        Me.ShapeContainer1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ShapeContainer1.Location = New System.Drawing.Point(0, 0)
         Me.ShapeContainer1.Margin = New System.Windows.Forms.Padding(0)
         Me.ShapeContainer1.Name = "ShapeContainer1"
@@ -217,6 +220,7 @@ Partial Class A6_Customer
         '
         'btnadjustbalance
         '
+        Me.btnadjustbalance.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnadjustbalance.BackColor = System.Drawing.Color.White
         Me.btnadjustbalance.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnadjustbalance.ForeColor = System.Drawing.Color.RoyalBlue
@@ -229,6 +233,7 @@ Partial Class A6_Customer
         '
         'btnAddress
         '
+        Me.btnAddress.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnAddress.BackColor = System.Drawing.Color.White
         Me.btnAddress.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnAddress.ForeColor = System.Drawing.Color.RoyalBlue

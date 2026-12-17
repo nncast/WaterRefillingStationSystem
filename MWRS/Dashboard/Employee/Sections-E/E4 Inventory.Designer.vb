@@ -39,6 +39,7 @@ Partial Class E4_Inventory
         Me.ShapeContainer1 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape1 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.pnlbuttons.SuspendLayout()
+        Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel2.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -95,6 +96,7 @@ Partial Class E4_Inventory
         '
         'lvproducts
         '
+        Me.lvproducts.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lvproducts.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.lvproducts.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.id, Me.pname, Me.category, Me.price, Me.unit, Me.stockqty, Me.reorderlevel, Me.status})
         Me.lvproducts.FullRowSelect = True
@@ -150,6 +152,7 @@ Partial Class E4_Inventory
         '
         'ShapeContainer1
         '
+        Me.ShapeContainer1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ShapeContainer1.Location = New System.Drawing.Point(0, 0)
         Me.ShapeContainer1.Margin = New System.Windows.Forms.Padding(0)
         Me.ShapeContainer1.Name = "ShapeContainer1"
