@@ -35,12 +35,14 @@ Partial Class DlgCategories
         Me.btndeletecategory = New System.Windows.Forms.Button()
         Me.btnaddcategory = New System.Windows.Forms.Button()
         Me.TableLayoutPanel1.SuspendLayout()
+        Me.Panel1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel1.SuspendLayout()
         Me.TableLayoutPanel2.SuspendLayout()
         Me.SuspendLayout()
         '
         'lvcategories
         '
+        Me.lvcategories.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lvcategories.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.id, Me.categoryname})
         Me.lvcategories.FullRowSelect = True
         Me.lvcategories.GridLines = True
@@ -202,9 +204,9 @@ Partial Class DlgCategories
         Me.Controls.Add(Me.TableLayoutPanel1)
         Me.Controls.Add(Me.Panel1)
         Me.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Sizable
         Me.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
-        Me.MaximizeBox = False
+        Me.MaximizeBox = True
         Me.MinimizeBox = False
         Me.Name = "DlgCategories"
         Me.ShowInTaskbar = False

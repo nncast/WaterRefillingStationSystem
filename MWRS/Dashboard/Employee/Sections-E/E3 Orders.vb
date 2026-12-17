@@ -221,4 +221,12 @@
         E5_Delivery.LoadDeliveries()
         E5_Delivery.LoadDeliveryPersons()
     End Sub
+
+    ' Window resizing. Holds the window to the size this layout was drawn
+    ' for, and keeps the drawn panels in step with the anchored ones.
+    Private Sub ResponsiveLoad(sender As Object, e As EventArgs) Handles MyBase.Load
+        Responsive.Hold(Me)
+        Responsive.Fill(Me.lvorders)
+        Responsive.Follow(Me.RectangleShape1, Responsive.Follows.Width Or Responsive.Follows.Height)
+    End Sub
 End Class

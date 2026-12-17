@@ -67,11 +67,17 @@ Partial Class A2_Sales
         Me.sprice = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.sstatus = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.btnNext = New System.Windows.Forms.Button()
+        Me.Panel1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.Panel1.SuspendLayout()
+        Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.Panel2.SuspendLayout()
+        Me.Panel3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel3.SuspendLayout()
+        Me.tabItems.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.tabItems.SuspendLayout()
+        Me.tabProducts.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.tabProducts.SuspendLayout()
+        Me.tabServices.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.tabServices.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -88,6 +94,7 @@ Partial Class A2_Sales
         '
         'btnupdate
         '
+        Me.btnupdate.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.btnupdate.BackColor = System.Drawing.Color.RoyalBlue
         Me.btnupdate.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
         Me.btnupdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -102,6 +109,7 @@ Partial Class A2_Sales
         '
         'btnsave
         '
+        Me.btnsave.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.btnsave.BackColor = System.Drawing.Color.RoyalBlue
         Me.btnsave.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
         Me.btnsave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -323,6 +331,7 @@ Partial Class A2_Sales
         '
         'ShapeContainer1
         '
+        Me.ShapeContainer1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.ShapeContainer1.Location = New System.Drawing.Point(0, 0)
         Me.ShapeContainer1.Margin = New System.Windows.Forms.Padding(0)
         Me.ShapeContainer1.Name = "ShapeContainer1"
@@ -374,6 +383,7 @@ Partial Class A2_Sales
         '
         'lvproducts
         '
+        Me.lvproducts.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lvproducts.Activation = System.Windows.Forms.ItemActivation.OneClick
         Me.lvproducts.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.lvproducts.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.productid, Me.product, Me.category, Me.price, Me.unit, Me.stockqty})
@@ -434,6 +444,7 @@ Partial Class A2_Sales
         '
         'lvservices
         '
+        Me.lvservices.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lvservices.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.lvservices.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.serviceid, Me.sname, Me.sprice, Me.sstatus})
         Me.lvservices.FullRowSelect = True
@@ -467,6 +478,7 @@ Partial Class A2_Sales
         '
         'btnNext
         '
+        Me.btnNext.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnNext.BackColor = System.Drawing.Color.RoyalBlue
         Me.btnNext.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
         Me.btnNext.FlatStyle = System.Windows.Forms.FlatStyle.Flat

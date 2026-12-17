@@ -41,6 +41,7 @@ The system centralizes **sales, inventory, customer debts, and delivery records*
 - Monitor sales, inventory levels, and delivery logs
 - Generate basic summary reports for sales, inventory, and deliveries
 - Maintain system data consistency and accuracy
+- Dashboards that can be resized and maximised, with the lists taking the extra room
 
 **Employee Functions**
 - Secure login authentication

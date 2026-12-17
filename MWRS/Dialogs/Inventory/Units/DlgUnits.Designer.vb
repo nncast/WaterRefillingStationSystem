@@ -35,6 +35,7 @@ Partial Class DlgUnits
         Me.unittype = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.Label1 = New System.Windows.Forms.Label()
         Me.TableLayoutPanel1.SuspendLayout()
+        Me.Panel1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel1.SuspendLayout()
         Me.TableLayoutPanel2.SuspendLayout()
         Me.SuspendLayout()
@@ -162,6 +163,7 @@ Partial Class DlgUnits
         '
         'lvunits
         '
+        Me.lvunits.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lvunits.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.id, Me.unittype})
         Me.lvunits.FullRowSelect = True
         Me.lvunits.GridLines = True
@@ -202,9 +204,9 @@ Partial Class DlgUnits
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.TableLayoutPanel1)
         Me.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Sizable
         Me.Margin = New System.Windows.Forms.Padding(4, 6, 4, 6)
-        Me.MaximizeBox = False
+        Me.MaximizeBox = True
         Me.MinimizeBox = False
         Me.Name = "DlgUnits"
         Me.ShowInTaskbar = False
