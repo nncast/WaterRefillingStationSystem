@@ -34,44 +34,51 @@
         UserRole = Nothing
     End Sub
 
-    Public Sub labelclickedA(lbl As Label)
-        Dim labels As Label() = {
-            AdminDashboard.lblhome,
-            AdminDashboard.lblsales,
-            AdminDashboard.lblorders,
-            AdminDashboard.lblinventory,
-            AdminDashboard.lbldelivery,
-            AdminDashboard.lblcustomers,
-            AdminDashboard.lblemployee,
-            AdminDashboard.lbllogs,
-            AdminDashboard.lblreport
-        }
+    ' Marks which sidebar item is open: a tinted pill behind it, with the
+    ' caption in the strong blue the rest of the app uses for headings. The
+    ' tint is light enough that RoyalBlue text on it only reached 4.35:1, so
+    ' the open caption is MidnightBlue (13.3:1) instead.
+    Private ReadOnly navOpenFill As Color = Color.FromArgb(237, 243, 254)
+    Private ReadOnly navOpenText As Color = Color.MidnightBlue
+    Private ReadOnly navRestFill As Color = Color.White
+    Private ReadOnly navRestText As Color = Color.MidnightBlue
 
-        For Each label In labels
-            label.BackColor = Color.White
-            label.ForeColor = Color.MidnightBlue
+    ' The nav items an admin sidebar holds, and the ones an employee sidebar
+    ' holds. Names, not controls: they are looked up on the sidebar the
+    ' clicked item belongs to, so the window that was clicked is the one that
+    ' updates. Reading them off the default form instance, as this used to,
+    ' left a second window still showing Home as the open section.
+    Private ReadOnly navItemsA As String() = {
+        "lblhome", "lblsales", "lblorders", "lblinventory", "lbldelivery",
+        "lblcustomers", "lblemployee", "lbllogs", "lblreport"
+    }
+
+    Private ReadOnly navItemsE As String() = {
+        "lblhome", "lblsales", "lblorders", "lblinventory", "lbldelivery",
+        "lblcustomers"
+    }
+
+    Private Sub NavClicked(lbl As Label, names As String())
+        Dim sidebar As Control = lbl.Parent
+        If sidebar Is Nothing Then Return
+
+        For Each name As String In names
+            Dim found As Control() = sidebar.Controls.Find(name, False)
+            If found.Length = 0 Then Continue For
+            Dim item As Label = TryCast(found(0), Label)
+            If item Is Nothing Then Continue For
+
+            Dim isOpen As Boolean = item Is lbl
+            item.BackColor = If(isOpen, navOpenFill, navRestFill)
+            item.ForeColor = If(isOpen, navOpenText, navRestText)
         Next
+    End Sub
 
-        lbl.BackColor = Color.FromArgb(237, 243, 254)
-        lbl.ForeColor = Color.RoyalBlue
+    Public Sub labelclickedA(lbl As Label)
+        NavClicked(lbl, navItemsA)
     End Sub
 
     Public Sub labelclickedE(lbl As Label)
-        Dim labels As Label() = {
-            EmployeeDashboard.lblhome,
-            EmployeeDashboard.lblsales,
-            EmployeeDashboard.lblorders,
-            EmployeeDashboard.lblinventory,
-            EmployeeDashboard.lbldelivery,
-            EmployeeDashboard.lblcustomers
-        }
-
-        For Each label In labels
-            label.BackColor = Color.White
-            label.ForeColor = Color.MidnightBlue
-        Next
-
-        lbl.BackColor = Color.FromArgb(237, 243, 254)
-        lbl.ForeColor = Color.RoyalBlue
+        NavClicked(lbl, navItemsE)
     End Sub
 End Module

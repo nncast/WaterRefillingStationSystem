@@ -116,8 +116,8 @@ Partial Class DlgAddress
         'btndeletepurok
         '
         Me.btndeletepurok.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btndeletepurok.BackColor = System.Drawing.Color.Red
-        Me.btndeletepurok.FlatAppearance.BorderColor = System.Drawing.Color.Red
+        Me.btndeletepurok.BackColor = System.Drawing.Color.Firebrick
+        Me.btndeletepurok.FlatAppearance.BorderColor = System.Drawing.Color.Firebrick
         Me.btndeletepurok.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btndeletepurok.ForeColor = System.Drawing.Color.White
         Me.btndeletepurok.Location = New System.Drawing.Point(338, 346)
@@ -195,8 +195,8 @@ Partial Class DlgAddress
         'btndeletebarangay
         '
         Me.btndeletebarangay.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btndeletebarangay.BackColor = System.Drawing.Color.Red
-        Me.btndeletebarangay.FlatAppearance.BorderColor = System.Drawing.Color.Red
+        Me.btndeletebarangay.BackColor = System.Drawing.Color.Firebrick
+        Me.btndeletebarangay.FlatAppearance.BorderColor = System.Drawing.Color.Firebrick
         Me.btndeletebarangay.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btndeletebarangay.ForeColor = System.Drawing.Color.White
         Me.btndeletebarangay.Location = New System.Drawing.Point(18, 346)

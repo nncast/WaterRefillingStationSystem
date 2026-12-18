@@ -74,7 +74,7 @@ Partial Class DlgUpdateCustomer
         Me.btncancel.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.btncancel.BackColor = System.Drawing.Color.Gainsboro
         Me.btncancel.DialogResult = System.Windows.Forms.DialogResult.Cancel
-        Me.btncancel.FlatAppearance.BorderColor = System.Drawing.Color.DarkGray
+        Me.btncancel.FlatAppearance.BorderColor = System.Drawing.Color.Gray
         Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btncancel.Location = New System.Drawing.Point(114, 6)
         Me.btncancel.Margin = New System.Windows.Forms.Padding(4, 6, 4, 6)

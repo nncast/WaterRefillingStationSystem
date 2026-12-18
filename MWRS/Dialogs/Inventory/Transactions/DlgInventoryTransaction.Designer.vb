@@ -121,8 +121,8 @@ Partial Class DlgInventoryTransaction
         'btndeletetransaction
         '
         Me.btndeletetransaction.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btndeletetransaction.BackColor = System.Drawing.Color.Red
-        Me.btndeletetransaction.FlatAppearance.BorderColor = System.Drawing.Color.Red
+        Me.btndeletetransaction.BackColor = System.Drawing.Color.Firebrick
+        Me.btndeletetransaction.FlatAppearance.BorderColor = System.Drawing.Color.Firebrick
         Me.btndeletetransaction.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btndeletetransaction.ForeColor = System.Drawing.Color.White
         Me.btndeletetransaction.Location = New System.Drawing.Point(853, 38)
