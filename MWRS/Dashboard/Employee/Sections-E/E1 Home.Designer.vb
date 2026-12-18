@@ -84,7 +84,7 @@ Partial Class E1_Home
         Me.Label13.AutoSize = True
         Me.Label13.BackColor = System.Drawing.Color.White
         Me.Label13.Font = New System.Drawing.Font("Segoe UI", 19.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label13.ForeColor = System.Drawing.Color.DodgerBlue
+        Me.Label13.ForeColor = System.Drawing.Color.RoyalBlue
         Me.Label13.Location = New System.Drawing.Point(177, 117)
         Me.Label13.Name = "Label13"
         Me.Label13.Size = New System.Drawing.Size(65, 45)
@@ -151,7 +151,7 @@ Partial Class E1_Home
         Me.Label12.AutoSize = True
         Me.Label12.BackColor = System.Drawing.Color.White
         Me.Label12.Font = New System.Drawing.Font("Segoe UI", 19.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label12.ForeColor = System.Drawing.Color.DodgerBlue
+        Me.Label12.ForeColor = System.Drawing.Color.RoyalBlue
         Me.Label12.Location = New System.Drawing.Point(197, 117)
         Me.Label12.Name = "Label12"
         Me.Label12.Size = New System.Drawing.Size(65, 45)
@@ -218,7 +218,7 @@ Partial Class E1_Home
         Me.Label11.AutoSize = True
         Me.Label11.BackColor = System.Drawing.Color.White
         Me.Label11.Font = New System.Drawing.Font("Segoe UI", 19.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label11.ForeColor = System.Drawing.Color.DodgerBlue
+        Me.Label11.ForeColor = System.Drawing.Color.RoyalBlue
         Me.Label11.Location = New System.Drawing.Point(199, 115)
         Me.Label11.Name = "Label11"
         Me.Label11.Size = New System.Drawing.Size(65, 45)
@@ -296,7 +296,7 @@ Partial Class E1_Home
         Me.Label7.AutoSize = True
         Me.Label7.BackColor = System.Drawing.Color.White
         Me.Label7.Font = New System.Drawing.Font("Segoe UI", 19.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label7.ForeColor = System.Drawing.Color.DodgerBlue
+        Me.Label7.ForeColor = System.Drawing.Color.RoyalBlue
         Me.Label7.Location = New System.Drawing.Point(197, 117)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(65, 45)

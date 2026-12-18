@@ -281,7 +281,7 @@ Partial Class A5_Delivery
         '
         'btndelete
         '
-        Me.btndelete.BackColor = System.Drawing.Color.Red
+        Me.btndelete.BackColor = System.Drawing.Color.Firebrick
         Me.btndelete.FlatAppearance.BorderColor = System.Drawing.Color.DarkRed
         Me.btndelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btndelete.ForeColor = System.Drawing.Color.White

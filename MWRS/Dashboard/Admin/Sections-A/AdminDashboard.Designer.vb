@@ -193,7 +193,7 @@ Partial Class AdminDashboard
         'lblhome
         '
         Me.lblhome.BackColor = System.Drawing.Color.FromArgb(CType(CType(237, Byte), Integer), CType(CType(243, Byte), Integer), CType(CType(254, Byte), Integer))
-        Me.lblhome.ForeColor = System.Drawing.Color.RoyalBlue
+        Me.lblhome.ForeColor = System.Drawing.Color.MidnightBlue
         Me.lblhome.Location = New System.Drawing.Point(0, 199)
         Me.lblhome.Name = "lblhome"
         Me.lblhome.Size = New System.Drawing.Size(272, 45)

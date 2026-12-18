@@ -78,7 +78,7 @@ Partial Class DlgServices
         Me.btncancel.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.btncancel.BackColor = System.Drawing.Color.Gainsboro
         Me.btncancel.DialogResult = System.Windows.Forms.DialogResult.Cancel
-        Me.btncancel.FlatAppearance.BorderColor = System.Drawing.Color.DarkGray
+        Me.btncancel.FlatAppearance.BorderColor = System.Drawing.Color.Gray
         Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btncancel.Location = New System.Drawing.Point(114, 6)
         Me.btncancel.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
@@ -136,8 +136,8 @@ Partial Class DlgServices
         'btndeleteservice
         '
         Me.btndeleteservice.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btndeleteservice.BackColor = System.Drawing.Color.Red
-        Me.btndeleteservice.FlatAppearance.BorderColor = System.Drawing.Color.Red
+        Me.btndeleteservice.BackColor = System.Drawing.Color.Firebrick
+        Me.btndeleteservice.FlatAppearance.BorderColor = System.Drawing.Color.Firebrick
         Me.btndeleteservice.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btndeleteservice.ForeColor = System.Drawing.Color.White
         Me.btndeleteservice.Location = New System.Drawing.Point(13, 139)

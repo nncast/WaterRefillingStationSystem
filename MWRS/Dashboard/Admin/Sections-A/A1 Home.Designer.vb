@@ -195,7 +195,7 @@ Partial Class A1_Home
         '
         'btnupdateinventory
         '
-        Me.btnupdateinventory.BackColor = System.Drawing.Color.DodgerBlue
+        Me.btnupdateinventory.BackColor = System.Drawing.Color.RoyalBlue
         Me.btnupdateinventory.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
         Me.btnupdateinventory.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnupdateinventory.ForeColor = System.Drawing.Color.White
@@ -208,7 +208,7 @@ Partial Class A1_Home
         '
         'btnnewdelivery
         '
-        Me.btnnewdelivery.BackColor = System.Drawing.Color.DodgerBlue
+        Me.btnnewdelivery.BackColor = System.Drawing.Color.RoyalBlue
         Me.btnnewdelivery.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
         Me.btnnewdelivery.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnnewdelivery.ForeColor = System.Drawing.Color.White
@@ -221,7 +221,7 @@ Partial Class A1_Home
         '
         'btnnewsale
         '
-        Me.btnnewsale.BackColor = System.Drawing.Color.DodgerBlue
+        Me.btnnewsale.BackColor = System.Drawing.Color.RoyalBlue
         Me.btnnewsale.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
         Me.btnnewsale.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnnewsale.ForeColor = System.Drawing.Color.White
@@ -234,7 +234,7 @@ Partial Class A1_Home
         '
         'btnnewcustomer
         '
-        Me.btnnewcustomer.BackColor = System.Drawing.Color.DodgerBlue
+        Me.btnnewcustomer.BackColor = System.Drawing.Color.RoyalBlue
         Me.btnnewcustomer.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
         Me.btnnewcustomer.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnnewcustomer.ForeColor = System.Drawing.Color.White
@@ -305,7 +305,7 @@ Partial Class A1_Home
         Me.Label13.AutoSize = True
         Me.Label13.BackColor = System.Drawing.Color.White
         Me.Label13.Font = New System.Drawing.Font("Segoe UI", 19.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label13.ForeColor = System.Drawing.Color.DodgerBlue
+        Me.Label13.ForeColor = System.Drawing.Color.RoyalBlue
         Me.Label13.Location = New System.Drawing.Point(177, 117)
         Me.Label13.Name = "Label13"
         Me.Label13.Size = New System.Drawing.Size(65, 45)
@@ -372,7 +372,7 @@ Partial Class A1_Home
         Me.Label12.AutoSize = True
         Me.Label12.BackColor = System.Drawing.Color.White
         Me.Label12.Font = New System.Drawing.Font("Segoe UI", 19.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label12.ForeColor = System.Drawing.Color.DodgerBlue
+        Me.Label12.ForeColor = System.Drawing.Color.RoyalBlue
         Me.Label12.Location = New System.Drawing.Point(197, 117)
         Me.Label12.Name = "Label12"
         Me.Label12.Size = New System.Drawing.Size(65, 45)
@@ -439,7 +439,7 @@ Partial Class A1_Home
         Me.Label11.AutoSize = True
         Me.Label11.BackColor = System.Drawing.Color.White
         Me.Label11.Font = New System.Drawing.Font("Segoe UI", 19.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label11.ForeColor = System.Drawing.Color.DodgerBlue
+        Me.Label11.ForeColor = System.Drawing.Color.RoyalBlue
         Me.Label11.Location = New System.Drawing.Point(199, 115)
         Me.Label11.Name = "Label11"
         Me.Label11.Size = New System.Drawing.Size(65, 45)
@@ -517,7 +517,7 @@ Partial Class A1_Home
         Me.Label7.AutoSize = True
         Me.Label7.BackColor = System.Drawing.Color.White
         Me.Label7.Font = New System.Drawing.Font("Segoe UI", 19.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label7.ForeColor = System.Drawing.Color.DodgerBlue
+        Me.Label7.ForeColor = System.Drawing.Color.RoyalBlue
         Me.Label7.Location = New System.Drawing.Point(197, 117)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(65, 45)

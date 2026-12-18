@@ -243,8 +243,8 @@ Partial Class DlgEditDelivery
         'btnRemoveOrder
         '
         Me.btnRemoveOrder.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btnRemoveOrder.BackColor = System.Drawing.Color.Red
-        Me.btnRemoveOrder.FlatAppearance.BorderColor = System.Drawing.Color.Red
+        Me.btnRemoveOrder.BackColor = System.Drawing.Color.Firebrick
+        Me.btnRemoveOrder.FlatAppearance.BorderColor = System.Drawing.Color.Firebrick
         Me.btnRemoveOrder.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnRemoveOrder.ForeColor = System.Drawing.Color.White
         Me.btnRemoveOrder.Location = New System.Drawing.Point(5, 61)
