@@ -118,6 +118,7 @@
   </ItemGroup>
   <ItemGroup>
     <!-- Existing project files -->
+    <Compile Include="AppIcon.vb" />
     <Compile Include="Conn.vb" />
     <Compile Include="Responsive.vb" />
     <Compile Include="Toast.vb" />
@@ -616,4 +617,7 @@
   <Target Name="AfterBuild">
   </Target>
   -->
+  <ItemGroup>
+    <EmbeddedResource Include="mwrs.ico" />
+  </ItemGroup>
 </Project>
