@@ -1,6 +1,9 @@
-﻿Public Class E5_Delivery
+﻿Imports Sash.UI.Controls
+
+Public Class E5_Delivery
 
     Private Sub E_Delivery_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        dtpDeliveryDate.Value = Date.Today
         FillReadyOrders()
         LoadDeliveryPersons()
         LoadDeliveries()
@@ -66,9 +69,6 @@
         End If
     End Sub
 
-
-
-
     Private Sub btnAssignDelivery_Click(sender As Object, e As EventArgs) Handles btnAssignDelivery.Click
         ' --- Validation ---
         If lvreadyorders.SelectedItems.Count = 0 Then
@@ -76,13 +76,10 @@
             Exit Sub
         End If
 
-        If dtpDeliveryDate.Value.Date < DateTime.Now.Date Then
-            MsgBox("Delivery date cannot be earlier than today.", MsgBoxStyle.Exclamation, "Invalid Date")
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(cmbDeliveryPerson, dtpDeliveryDate) Then Exit Sub
 
-        If cmbDeliveryPerson.SelectedIndex = -1 OrElse cmbDeliveryPerson.SelectedValue Is Nothing Then
-            MsgBox("Please select a delivery person.", MsgBoxStyle.Exclamation, "No Delivery Person")
+        If dtpDeliveryDate.Value.Value < Date.Today Then
+            dtpDeliveryDate.Refuse("Cannot be earlier than today")
             Exit Sub
         End If
 
@@ -121,7 +118,7 @@
             End If
 
             ' --- Create the delivery and link the orders in one transaction ---
-            AssignDelivery(deliveryUserID, dtpDeliveryDate.Value, orderIDs)
+            AssignDelivery(deliveryUserID, dtpDeliveryDate.Value.Value.Add(DateTime.Now.TimeOfDay), orderIDs)
 
             Toast.Notify("Delivery assigned successfully.")
 
@@ -133,8 +130,6 @@
             MsgBox("Failed to assign delivery: " & ex.Message, MsgBoxStyle.Critical, "Error")
         End Try
     End Sub
-
-
 
     Public Sub LoadDeliveries(Optional ByVal keyword As String = "")
         lvDeliveries.Items.Clear()

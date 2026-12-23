@@ -1,6 +1,9 @@
-﻿Public Class DlgAddInventoryTransaction
+﻿Imports Sash.UI.Controls
+
+Public Class DlgAddInventoryTransaction
     Private dtProducts As DataTable
     Private Sub DlgAddInventoryTransaction_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        ClearErrors(Me)
         ' The designer default maximum of 100 blocked larger deliveries of stock.
         nudqty.Maximum = 1000000
 
@@ -23,7 +26,6 @@
             cmbproduct.DataSource = dtProducts
             cmbproduct.DisplayMember = "name"
             cmbproduct.ValueMember = "productid"
-            cmbproduct.DropDownStyle = ComboBoxStyle.DropDownList
             cmbproduct.SelectedIndex = -1
         End If
     End Sub
@@ -32,7 +34,6 @@
         cmbtranstype.Items.Clear()
         cmbtranstype.Items.Add("Stock In")
         cmbtranstype.Items.Add("Stock Out")
-        cmbtranstype.DropDownStyle = ComboBoxStyle.DropDownList
     End Sub
 
     '----------------------------------------
@@ -59,17 +60,17 @@
         Dim status As String = ds.Tables("tblproducts").Rows(0)("status").ToString()
 
         If status <> "Active" Then
-            MsgBox("This product is inactive and cannot be transacted.", MsgBoxStyle.Exclamation)
+            cmbproduct.Refuse("This product is inactive")
             Exit Sub
         End If
 
         If transtype = "Stock Out" AndAlso qty > currentStock Then
-            MsgBox("Insufficient stock. Available quantity: " & currentStock, MsgBoxStyle.Exclamation)
+            nudqty.Refuse("Only " & currentStock & " in stock")
             Exit Sub
         End If
 
         If IsOrderTransaction(remarks) Then
-            MsgBox("Remarks like """ & remarks & """ are reserved for stock moved by orders. Please describe this transaction differently.", MsgBoxStyle.Exclamation)
+            txtremarks.Refuse("Orders use this wording, please change it")
             Exit Sub
         End If
 
@@ -112,7 +113,6 @@
         Me.Close()
     End Sub
 
-
     '----------------------------------------
     ' Cancel button
     '----------------------------------------
@@ -123,21 +123,10 @@
     End Sub
 
     Private Function ValidateFields() As Boolean
-        If cmbproduct.SelectedIndex = -1 Then
-            MsgBox("Please select a product.", MsgBoxStyle.Exclamation)
-            cmbproduct.Focus()
-            Return False
-        End If
-
-        If cmbtranstype.SelectedIndex = -1 Then
-            MsgBox("Please select a transaction type.", MsgBoxStyle.Exclamation)
-            cmbtranstype.Focus()
-            Return False
-        End If
+        If Not SashField.AllFilled(cmbproduct, cmbtranstype) Then Return False
 
         If nudqty.Value <= 0 Then
-            MsgBox("Quantity must be greater than zero.", MsgBoxStyle.Exclamation)
-            nudqty.Focus()
+            nudqty.Refuse("Must be more than 0")
             Return False
         End If
 
@@ -149,6 +138,6 @@
         cmbtranstype.SelectedIndex = -1
         cmbtranstype.Text = ""
         nudqty.Value = nudqty.Minimum
-        txtremarks.Clear()
+        txtremarks.Text = ""
     End Sub
 End Class

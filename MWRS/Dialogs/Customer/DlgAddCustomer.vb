@@ -1,10 +1,13 @@
-﻿Public Class DlgAddCustomer
+﻿Imports Sash.UI.Controls
+
+Public Class DlgAddCustomer
     Public Property NewCustID As Integer
 
     ' ==========================================================
     ' Form Load
     ' ==========================================================
     Private Sub AddCustomer_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        ClearErrors(Me)
         Try
             LoadBarangays()
             Clear()
@@ -23,7 +26,6 @@
         cmbBarangay.DataSource = dt
         cmbBarangay.DisplayMember = "barangayname"
         cmbBarangay.ValueMember = "barangayid"
-        cmbBarangay.DropDownStyle = ComboBoxStyle.DropDownList
     End Sub
 
     ' ==========================================================
@@ -36,7 +38,6 @@
         cmbPurok.DataSource = dt
         cmbPurok.DisplayMember = "purokname"
         cmbPurok.ValueMember = "purokid"
-        cmbPurok.DropDownStyle = ComboBoxStyle.DropDownList
         cmbPurok.SelectedIndex = -1
     End Sub
 
@@ -83,7 +84,7 @@
                 BeginTransaction()
                 Execute("INSERT INTO tblcustomers (fullname, barangayid, purokid, contact, notes) VALUES (@n, @b, @p, @c, @notes)",
                         P("@n", txtfullname.Text.Trim()), P("@b", barangayId), P("@p", purokId),
-                        P("@c", txtnumber.Text.Trim()), P("@notes", txtnotes.Text.Trim()))
+                        P("@c", PhoneNumber(txtnumber.Text)), P("@notes", txtnotes.Text.Trim()))
                 newCustID = GetLastInsertedID()
 
                 Execute("INSERT INTO tblcustomerbalance (custid, balance) VALUES (@id, 0.00)", P("@id", newCustID))
@@ -125,36 +126,9 @@
     ' ==========================================================
     Private Function ValidateFields() As Boolean
         Try
-            If String.IsNullOrWhiteSpace(txtfullname.Text) Then
-                MsgBox("Full name is required.", MsgBoxStyle.Exclamation)
-                txtfullname.Focus()
-                Return False
-            End If
+            If Not SashField.AllFilled(txtfullname, cmbBarangay, cmbPurok) Then Return False
 
-            If txtfullname.Text.Trim().Length > 150 Then
-                MsgBox("Full name can be at most 150 characters.", MsgBoxStyle.Exclamation)
-                txtfullname.Focus()
-                Return False
-            End If
-
-            If cmbBarangay.SelectedValue Is Nothing OrElse TypeOf cmbBarangay.SelectedValue Is DataRowView Then
-                MsgBox("Select a barangay.", MsgBoxStyle.Exclamation)
-                Return False
-            End If
-
-            If cmbPurok.SelectedValue Is Nothing OrElse TypeOf cmbPurok.SelectedValue Is DataRowView Then
-                MsgBox("Select a purok.", MsgBoxStyle.Exclamation)
-                Return False
-            End If
-
-            Dim clean As String = txtnumber.Text.Replace("-", "").Trim()
-            If clean <> "" Then
-                If clean.Length <> 11 OrElse Not clean.StartsWith("09") OrElse Not IsNumeric(clean) Then
-                    MsgBox("Enter a valid 11-digit PH mobile number.", MsgBoxStyle.Exclamation)
-                    txtnumber.Focus()
-                    Return False
-                End If
-            End If
+            If txtnumber.Text.Trim() <> "" AndAlso PhoneNumber(txtnumber.Text) = "" Then Return txtnumber.Refuse("11 digits, starting 09")
 
             Return True
 
@@ -168,11 +142,10 @@
     ' Clear fields
     ' ==========================================================
     Private Sub Clear()
-        txtfullname.Clear()
-        txtnumber.Clear()
-        txtnotes.Clear()
+        txtfullname.Text = ""
+        txtnumber.Text = ""
+        txtnotes.Text = ""
         cmbBarangay.SelectedIndex = -1
         cmbPurok.DataSource = Nothing
     End Sub
-
 End Class

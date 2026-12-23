@@ -23,10 +23,9 @@ Partial Class DlgOrderStatus
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.btnupdate = New System.Windows.Forms.Button()
-        Me.btncancel = New System.Windows.Forms.Button()
-        Me.cmborderstatus = New System.Windows.Forms.ComboBox()
-        Me.Label1 = New System.Windows.Forms.Label()
+        Me.btnupdate = New Sash.UI.Controls.SashButton()
+        Me.btncancel = New Sash.UI.Controls.SashButton()
+        Me.cmborderstatus = New Sash.UI.Controls.SashComboBox()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -44,54 +43,37 @@ Partial Class DlgOrderStatus
         Me.TableLayoutPanel1.RowCount = 1
         Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
         Me.TableLayoutPanel1.Size = New System.Drawing.Size(219, 52)
-        Me.TableLayoutPanel1.TabIndex = 6
+        Me.TableLayoutPanel1.TabIndex = 1
         '
         'btnupdate
         '
         Me.btnupdate.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btnupdate.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnupdate.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnupdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnupdate.ForeColor = System.Drawing.Color.White
         Me.btnupdate.Location = New System.Drawing.Point(4, 6)
         Me.btnupdate.Margin = New System.Windows.Forms.Padding(4, 6, 4, 6)
         Me.btnupdate.Name = "btnupdate"
         Me.btnupdate.Size = New System.Drawing.Size(100, 40)
         Me.btnupdate.TabIndex = 5
         Me.btnupdate.Text = "Update"
-        Me.btnupdate.UseVisualStyleBackColor = False
         '
         'btncancel
         '
         Me.btncancel.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btncancel.BackColor = System.Drawing.Color.Gainsboro
         Me.btncancel.DialogResult = System.Windows.Forms.DialogResult.Cancel
-        Me.btncancel.FlatAppearance.BorderColor = System.Drawing.Color.Gray
-        Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btncancel.Location = New System.Drawing.Point(114, 6)
         Me.btncancel.Margin = New System.Windows.Forms.Padding(4, 6, 4, 6)
         Me.btncancel.Name = "btncancel"
         Me.btncancel.Size = New System.Drawing.Size(100, 40)
         Me.btncancel.TabIndex = 6
         Me.btncancel.Text = "Cancel"
-        Me.btncancel.UseVisualStyleBackColor = False
+        Me.btncancel.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'cmborderstatus
         '
-        Me.cmborderstatus.FormattingEnabled = True
-        Me.cmborderstatus.Location = New System.Drawing.Point(24, 120)
+        Me.cmborderstatus.LabelText = "Order status"
+        Me.cmborderstatus.Location = New System.Drawing.Point(24, 88)
         Me.cmborderstatus.Name = "cmborderstatus"
-        Me.cmborderstatus.Size = New System.Drawing.Size(340, 31)
-        Me.cmborderstatus.TabIndex = 7
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(20, 94)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(105, 23)
-        Me.Label1.TabIndex = 8
-        Me.Label1.Text = "Order Status"
+        Me.cmborderstatus.Size = New System.Drawing.Size(340, 81)
+        Me.cmborderstatus.TabIndex = 0
         '
         'DlgOrderStatus
         '
@@ -99,7 +81,6 @@ Partial Class DlgOrderStatus
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(382, 335)
-        Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.cmborderstatus)
         Me.Controls.Add(Me.TableLayoutPanel1)
         Me.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -117,9 +98,8 @@ Partial Class DlgOrderStatus
 
     End Sub
     Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents btnupdate As System.Windows.Forms.Button
-    Friend WithEvents btncancel As System.Windows.Forms.Button
-    Friend WithEvents cmborderstatus As System.Windows.Forms.ComboBox
-    Friend WithEvents Label1 As System.Windows.Forms.Label
+    Friend WithEvents btnupdate As Sash.UI.Controls.SashButton
+    Friend WithEvents btncancel As Sash.UI.Controls.SashButton
+    Friend WithEvents cmborderstatus As Sash.UI.Controls.SashComboBox
 
 End Class

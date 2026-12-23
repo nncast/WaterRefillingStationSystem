@@ -23,9 +23,9 @@ Partial Class A7_User
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.pnlbuttons = New System.Windows.Forms.Panel()
-        Me.btnnew = New System.Windows.Forms.Button()
-        Me.btnedit = New System.Windows.Forms.Button()
-        Me.btndelete = New System.Windows.Forms.Button()
+        Me.btnnew = New Sash.UI.Controls.SashButton()
+        Me.btnedit = New Sash.UI.Controls.SashButton()
+        Me.btndelete = New Sash.UI.Controls.SashButton()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.Label5 = New System.Windows.Forms.Label()
         Me.txtsearch = New System.Windows.Forms.TextBox()
@@ -55,41 +55,29 @@ Partial Class A7_User
         '
         'btnnew
         '
-        Me.btnnew.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnnew.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnnew.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnnew.ForeColor = System.Drawing.Color.White
         Me.btnnew.Location = New System.Drawing.Point(1, 1)
         Me.btnnew.Name = "btnnew"
         Me.btnnew.Size = New System.Drawing.Size(234, 42)
         Me.btnnew.TabIndex = 0
         Me.btnnew.Text = "➕ New User"
-        Me.btnnew.UseVisualStyleBackColor = False
         '
         'btnedit
         '
-        Me.btnedit.BackColor = System.Drawing.Color.White
-        Me.btnedit.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnedit.ForeColor = System.Drawing.Color.RoyalBlue
         Me.btnedit.Location = New System.Drawing.Point(242, 1)
         Me.btnedit.Name = "btnedit"
         Me.btnedit.Size = New System.Drawing.Size(121, 42)
         Me.btnedit.TabIndex = 1
         Me.btnedit.Text = "✏️  Edit"
-        Me.btnedit.UseVisualStyleBackColor = False
+        Me.btnedit.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btndelete
         '
-        Me.btndelete.BackColor = System.Drawing.Color.Firebrick
-        Me.btndelete.FlatAppearance.BorderColor = System.Drawing.Color.DarkRed
-        Me.btndelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btndelete.ForeColor = System.Drawing.Color.White
         Me.btndelete.Location = New System.Drawing.Point(370, 1)
         Me.btndelete.Name = "btndelete"
         Me.btndelete.Size = New System.Drawing.Size(121, 42)
         Me.btndelete.TabIndex = 2
         Me.btndelete.Text = "🗑️  Delete"
-        Me.btndelete.UseVisualStyleBackColor = False
+        Me.btndelete.Variant = Sash.UI.Controls.SashButtonVariant.Destructive
         '
         'Panel2
         '
@@ -211,9 +199,9 @@ Partial Class A7_User
 
     End Sub
     Friend WithEvents pnlbuttons As System.Windows.Forms.Panel
-    Friend WithEvents btnnew As System.Windows.Forms.Button
-    Friend WithEvents btnedit As System.Windows.Forms.Button
-    Friend WithEvents btndelete As System.Windows.Forms.Button
+    Friend WithEvents btnnew As Sash.UI.Controls.SashButton
+    Friend WithEvents btnedit As Sash.UI.Controls.SashButton
+    Friend WithEvents btndelete As Sash.UI.Controls.SashButton
     Friend WithEvents Panel2 As System.Windows.Forms.Panel
     Friend WithEvents lvemployee As System.Windows.Forms.ListView
     Friend WithEvents id As System.Windows.Forms.ColumnHeader

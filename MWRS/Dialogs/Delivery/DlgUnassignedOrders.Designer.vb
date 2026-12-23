@@ -23,8 +23,8 @@ Partial Class DlgUnassignedOrders
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.btnadd = New System.Windows.Forms.Button()
-        Me.btncancel = New System.Windows.Forms.Button()
+        Me.btnadd = New Sash.UI.Controls.SashButton()
+        Me.btncancel = New Sash.UI.Controls.SashButton()
         Me.lvreadyorders = New System.Windows.Forms.ListView()
         Me.oid = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.custname = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
@@ -56,32 +56,24 @@ Partial Class DlgUnassignedOrders
         'btnadd
         '
         Me.btnadd.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btnadd.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnadd.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnadd.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnadd.ForeColor = System.Drawing.Color.White
         Me.btnadd.Location = New System.Drawing.Point(5, 6)
         Me.btnadd.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btnadd.Name = "btnadd"
         Me.btnadd.Size = New System.Drawing.Size(99, 40)
         Me.btnadd.TabIndex = 0
         Me.btnadd.Text = "Add"
-        Me.btnadd.UseVisualStyleBackColor = False
         '
         'btncancel
         '
         Me.btncancel.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btncancel.BackColor = System.Drawing.Color.Gainsboro
         Me.btncancel.DialogResult = System.Windows.Forms.DialogResult.Cancel
-        Me.btncancel.FlatAppearance.BorderColor = System.Drawing.Color.Gray
-        Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btncancel.Location = New System.Drawing.Point(114, 6)
         Me.btncancel.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btncancel.Name = "btncancel"
         Me.btncancel.Size = New System.Drawing.Size(100, 40)
         Me.btncancel.TabIndex = 1
         Me.btncancel.Text = "Cancel"
-        Me.btncancel.UseVisualStyleBackColor = False
+        Me.btncancel.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'lvreadyorders
         '
@@ -169,8 +161,8 @@ Partial Class DlgUnassignedOrders
 
     End Sub
     Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents btnadd As System.Windows.Forms.Button
-    Friend WithEvents btncancel As System.Windows.Forms.Button
+    Friend WithEvents btnadd As Sash.UI.Controls.SashButton
+    Friend WithEvents btncancel As Sash.UI.Controls.SashButton
     Friend WithEvents lvreadyorders As System.Windows.Forms.ListView
     Friend WithEvents oid As System.Windows.Forms.ColumnHeader
     Friend WithEvents custname As System.Windows.Forms.ColumnHeader

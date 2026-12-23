@@ -1,4 +1,5 @@
-﻿Imports System.Windows.Forms
+﻿Imports Sash.UI.Controls
+Imports System.Windows.Forms
 
 Public Class DlgReportFilter
 
@@ -10,6 +11,9 @@ Public Class DlgReportFilter
     Public Property SelectedProductID As Integer?
 
     Private Sub DlgReportFilter_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        ClearErrors(Me)
+        dtFrom.Value = Date.Today
+        dtto.Value = Date.Today
         Try
             ' --- Populate Period Type ComboBox ---
             cbPeriodType.Items.Clear()
@@ -48,10 +52,12 @@ Public Class DlgReportFilter
     End Sub
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
+        If Not SashField.AllFilled(dtFrom, dtto) Then Exit Sub
+
         ' Save selected values
         SelectedPeriodType = cbPeriodType.SelectedItem.ToString()
-        FromDate = dtFrom.Value.Date
-        ToDate = dtto.Value.Date
+        FromDate = dtFrom.Value.Value
+        ToDate = dtto.Value.Value
 
         If cbCustomer.SelectedIndex >= 0 Then
             SelectedCustomerID = Convert.ToInt32(cbCustomer.SelectedValue)
@@ -73,5 +79,4 @@ Public Class DlgReportFilter
         Me.DialogResult = DialogResult.Cancel
         Me.Close()
     End Sub
-
 End Class

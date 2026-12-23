@@ -1,6 +1,9 @@
-﻿Public Class DlgAddProduct
+﻿Imports Sash.UI.Controls
+
+Public Class DlgAddProduct
 
     Private Sub DlgAddProduct_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        ClearErrors(Me)
         LoadAllCombos()
         Clear()
     End Sub
@@ -19,7 +22,6 @@
         cmbcategory.DataSource = dtCategories
         cmbcategory.DisplayMember = "name"
         cmbcategory.ValueMember = "categoryid"
-        cmbcategory.DropDownStyle = ComboBoxStyle.DropDownList
     End Sub
 
     ' ==========================================================
@@ -30,7 +32,6 @@
         cmbunit.DataSource = dtUnits
         cmbunit.DisplayMember = "unittype"
         cmbunit.ValueMember = "unitid"
-        cmbunit.DropDownStyle = ComboBoxStyle.DropDownList
     End Sub
 
     ' ==========================================================
@@ -40,53 +41,22 @@
         cmbstatus.Items.Clear()
         cmbstatus.Items.AddRange(New String() {"Active", "Inactive"})
         cmbstatus.SelectedIndex = 0
-        cmbstatus.DropDownStyle = ComboBoxStyle.DropDownList
     End Sub
 
     ' ==========================================================
     ' Validation
     ' ==========================================================
     Private Function ValidateFields(ByRef price As Decimal) As Boolean
-        If String.IsNullOrWhiteSpace(txtproductname.Text) Then
-            MsgBox("Product name is required.", MsgBoxStyle.Exclamation)
-            txtproductname.Focus()
-            Return False
-        End If
-
-        If txtproductname.Text.Trim().Length > 100 Then
-            MsgBox("Product name can be at most 100 characters.", MsgBoxStyle.Exclamation)
-            txtproductname.Focus()
-            Return False
-        End If
-
-        If cmbcategory.SelectedIndex = -1 Then
-            MsgBox("Please select a category.", MsgBoxStyle.Exclamation)
-            cmbcategory.Focus()
-            Return False
-        End If
+        If Not SashField.AllFilled(txtproductname, cmbcategory, txtprice, cmbunit, cmbstatus) Then Return False
 
         ' Accepts "1200", "1200.50" or "1,200.50"; the value is sent as a number, not as text.
         If Not Decimal.TryParse(txtprice.Text.Trim(), price) OrElse price < 0 Then
-            MsgBox("Enter a valid price.", MsgBoxStyle.Exclamation)
-            txtprice.Focus()
-            Return False
-        End If
-
-        If cmbunit.SelectedIndex = -1 Then
-            MsgBox("Please select a unit.", MsgBoxStyle.Exclamation)
-            cmbunit.Focus()
-            Return False
-        End If
-
-        If cmbstatus.SelectedIndex = -1 Then
-            MsgBox("Please select product status.", MsgBoxStyle.Exclamation)
-            cmbstatus.Focus()
+            txtprice.Refuse("Enter a valid price")
             Return False
         End If
 
         If CInt(GetValue("SELECT COUNT(*) FROM tblproducts WHERE name = @n", P("@n", txtproductname.Text.Trim()))) > 0 Then
-            MsgBox("A product with this name already exists.", MsgBoxStyle.Exclamation)
-            txtproductname.Focus()
+            txtproductname.Refuse("A product with this name already exists")
             Return False
         End If
 
@@ -131,9 +101,9 @@
     End Function
 
     Private Sub Clear()
-        txtproductname.Clear()
+        txtproductname.Text = ""
         cmbcategory.SelectedIndex = -1
-        txtprice.Clear()
+        txtprice.Text = ""
         cmbunit.SelectedIndex = -1
         nudreorderlevel.Value = nudreorderlevel.Minimum
         cmbstatus.SelectedIndex = -1

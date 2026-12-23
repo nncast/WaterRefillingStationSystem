@@ -23,13 +23,13 @@ Partial Class DlgUnits
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.btnok = New System.Windows.Forms.Button()
-        Me.btncancel = New System.Windows.Forms.Button()
+        Me.btnok = New Sash.UI.Controls.SashButton()
+        Me.btncancel = New Sash.UI.Controls.SashButton()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.TableLayoutPanel2 = New System.Windows.Forms.TableLayoutPanel()
-        Me.btneditunit = New System.Windows.Forms.Button()
-        Me.btndeleteunit = New System.Windows.Forms.Button()
-        Me.btnaddunit = New System.Windows.Forms.Button()
+        Me.btneditunit = New Sash.UI.Controls.SashButton()
+        Me.btndeleteunit = New Sash.UI.Controls.SashButton()
+        Me.btnaddunit = New Sash.UI.Controls.SashButton()
         Me.lvunits = New System.Windows.Forms.ListView()
         Me.id = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.unittype = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
@@ -59,32 +59,24 @@ Partial Class DlgUnits
         'btnok
         '
         Me.btnok.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btnok.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnok.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnok.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnok.ForeColor = System.Drawing.Color.White
         Me.btnok.Location = New System.Drawing.Point(5, 6)
         Me.btnok.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btnok.Name = "btnok"
         Me.btnok.Size = New System.Drawing.Size(99, 40)
         Me.btnok.TabIndex = 0
         Me.btnok.Text = "OK"
-        Me.btnok.UseVisualStyleBackColor = False
         '
         'btncancel
         '
         Me.btncancel.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btncancel.BackColor = System.Drawing.Color.Gainsboro
         Me.btncancel.DialogResult = System.Windows.Forms.DialogResult.Cancel
-        Me.btncancel.FlatAppearance.BorderColor = System.Drawing.Color.Gray
-        Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btncancel.Location = New System.Drawing.Point(114, 6)
         Me.btncancel.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btncancel.Name = "btncancel"
         Me.btncancel.Size = New System.Drawing.Size(100, 40)
         Me.btncancel.TabIndex = 1
         Me.btncancel.Text = "Cancel"
-        Me.btncancel.UseVisualStyleBackColor = False
+        Me.btncancel.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'Panel1
         '
@@ -119,47 +111,34 @@ Partial Class DlgUnits
         'btneditunit
         '
         Me.btneditunit.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btneditunit.BackColor = System.Drawing.Color.White
-        Me.btneditunit.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btneditunit.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btneditunit.ForeColor = System.Drawing.Color.RoyalBlue
         Me.btneditunit.Location = New System.Drawing.Point(13, 76)
         Me.btneditunit.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btneditunit.Name = "btneditunit"
         Me.btneditunit.Size = New System.Drawing.Size(177, 40)
         Me.btneditunit.TabIndex = 1
         Me.btneditunit.Text = "✏️  Edit Unit"
-        Me.btneditunit.UseVisualStyleBackColor = False
+        Me.btneditunit.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btndeleteunit
         '
         Me.btndeleteunit.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btndeleteunit.BackColor = System.Drawing.Color.Firebrick
-        Me.btndeleteunit.FlatAppearance.BorderColor = System.Drawing.Color.Firebrick
-        Me.btndeleteunit.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btndeleteunit.ForeColor = System.Drawing.Color.White
         Me.btndeleteunit.Location = New System.Drawing.Point(13, 139)
         Me.btndeleteunit.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btndeleteunit.Name = "btndeleteunit"
         Me.btndeleteunit.Size = New System.Drawing.Size(177, 42)
         Me.btndeleteunit.TabIndex = 2
         Me.btndeleteunit.Text = "🗑️  Delete Unit"
-        Me.btndeleteunit.UseVisualStyleBackColor = False
+        Me.btndeleteunit.Variant = Sash.UI.Controls.SashButtonVariant.Destructive
         '
         'btnaddunit
         '
         Me.btnaddunit.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btnaddunit.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnaddunit.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnaddunit.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnaddunit.ForeColor = System.Drawing.Color.White
         Me.btnaddunit.Location = New System.Drawing.Point(13, 12)
         Me.btnaddunit.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btnaddunit.Name = "btnaddunit"
         Me.btnaddunit.Size = New System.Drawing.Size(177, 40)
         Me.btnaddunit.TabIndex = 0
         Me.btnaddunit.Text = "➕ Add Unit"
-        Me.btnaddunit.UseVisualStyleBackColor = False
         '
         'lvunits
         '
@@ -220,13 +199,13 @@ Partial Class DlgUnits
 
     End Sub
     Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents btnok As System.Windows.Forms.Button
-    Friend WithEvents btncancel As System.Windows.Forms.Button
+    Friend WithEvents btnok As Sash.UI.Controls.SashButton
+    Friend WithEvents btncancel As Sash.UI.Controls.SashButton
     Friend WithEvents Panel1 As System.Windows.Forms.Panel
     Friend WithEvents TableLayoutPanel2 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents btneditunit As System.Windows.Forms.Button
-    Friend WithEvents btndeleteunit As System.Windows.Forms.Button
-    Friend WithEvents btnaddunit As System.Windows.Forms.Button
+    Friend WithEvents btneditunit As Sash.UI.Controls.SashButton
+    Friend WithEvents btndeleteunit As Sash.UI.Controls.SashButton
+    Friend WithEvents btnaddunit As Sash.UI.Controls.SashButton
     Friend WithEvents lvunits As System.Windows.Forms.ListView
     Friend WithEvents id As System.Windows.Forms.ColumnHeader
     Friend WithEvents unittype As System.Windows.Forms.ColumnHeader

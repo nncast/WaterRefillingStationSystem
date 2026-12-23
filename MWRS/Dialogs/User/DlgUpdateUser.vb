@@ -1,10 +1,12 @@
-﻿Public Class DlgUpdateUser
+﻿Imports Sash.UI.Controls
+
+Public Class DlgUpdateUser
     Public Property SelectedUserID As Integer
-    Private ReadOnly passwordTip As New ToolTip()
 
     Private Sub DlgUpdateUser_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        ClearErrors(Me)
         LoadComboboxes()
-        passwordTip.SetToolTip(txtpassword, "Leave blank to keep the current password.")
+        txtpassword.HintText = "Blank keeps the current one"
 
         ' Load user data from DB
         GetQuery("SELECT * FROM tblusers WHERE userid = @u", "tblusers", P("@u", SelectedUserID))
@@ -15,7 +17,7 @@
             txtlname.Text = row("lname").ToString()
             txtusername.Text = row("username").ToString()
             ' Passwords are stored hashed and can't be shown; a blank box keeps the current one.
-            txtpassword.Clear()
+            txtpassword.Text = ""
             cmbrole.Text = row("role").ToString()
             cmbstatus.Text = row("status").ToString()
         End If
@@ -29,30 +31,16 @@
         Dim role As String = cmbrole.Text
         Dim status As String = cmbstatus.Text
 
-        If fname = "" OrElse lname = "" OrElse username = "" Then
-            MsgBox("Please fill in all required fields.", MsgBoxStyle.Exclamation)
-            Exit Sub
-        End If
-
-        If fname.Length > 50 OrElse lname.Length > 50 OrElse username.Length > 50 Then
-            MsgBox("Names and username can be at most 50 characters.", MsgBoxStyle.Exclamation)
-            Exit Sub
-        End If
-
-        If cmbrole.SelectedIndex = -1 OrElse cmbstatus.SelectedIndex = -1 Then
-            MsgBox("Please select a role and a status.", MsgBoxStyle.Exclamation)
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(txtfname, txtlname, txtusername, cmbrole, cmbstatus) Then Exit Sub
 
         If password <> "" AndAlso password.Length < MinPasswordLength Then
-            MsgBox("Password must be at least " & MinPasswordLength & " characters (or leave it blank to keep the current one).", MsgBoxStyle.Exclamation)
-            txtpassword.Focus()
+            txtpassword.Refuse("Use at least " & MinPasswordLength & " characters")
             Exit Sub
         End If
 
         ' Check if username already exists for another user
         If CInt(GetValue("SELECT COUNT(*) FROM tblusers WHERE username = @u AND userid <> @id", P("@u", username), P("@id", SelectedUserID))) > 0 Then
-            MsgBox("Username already exists. Choose a different one.", MsgBoxStyle.Exclamation)
+            txtusername.Refuse("This username is taken")
             Exit Sub
         End If
 
@@ -88,7 +76,6 @@
         Me.Close()
     End Sub
 
-
     Private Sub Cancel_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btncancel.Click
         Me.DialogResult = DialogResult.Cancel
         clear()
@@ -99,22 +86,18 @@
         ' Define available roles
         cmbrole.Items.Clear()
         cmbrole.Items.AddRange(New String() {"Admin", "Employee"})
-        cmbrole.DropDownStyle = ComboBoxStyle.DropDownList
 
         ' Define available status options
         cmbstatus.Items.Clear()
         cmbstatus.Items.AddRange(New String() {"Active", "Inactive"})
-        cmbstatus.DropDownStyle = ComboBoxStyle.DropDownList
     End Sub
     Private Sub clear()
-        txtfname.Clear()
-        txtlname.Clear()
-        txtpassword.Clear()
-        txtusername.Clear()
+        txtfname.Text = ""
+        txtlname.Text = ""
+        txtpassword.Text = ""
+        txtusername.Text = ""
         cmbrole.SelectedIndex = -1
         cmbstatus.SelectedIndex = -1
 
     End Sub
-
-
 End Class

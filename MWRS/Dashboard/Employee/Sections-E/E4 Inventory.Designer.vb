@@ -23,7 +23,7 @@ Partial Class E4_Inventory
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.pnlbuttons = New System.Windows.Forms.Panel()
-        Me.btnedit = New System.Windows.Forms.Button()
+        Me.btnedit = New Sash.UI.Controls.SashButton()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.txtsearch = New System.Windows.Forms.TextBox()
@@ -53,15 +53,12 @@ Partial Class E4_Inventory
         '
         'btnedit
         '
-        Me.btnedit.BackColor = System.Drawing.Color.White
-        Me.btnedit.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnedit.ForeColor = System.Drawing.Color.RoyalBlue
         Me.btnedit.Location = New System.Drawing.Point(0, 1)
         Me.btnedit.Name = "btnedit"
         Me.btnedit.Size = New System.Drawing.Size(209, 42)
         Me.btnedit.TabIndex = 1
         Me.btnedit.Text = "✏️  Edit"
-        Me.btnedit.UseVisualStyleBackColor = False
+        Me.btnedit.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'Panel2
         '
@@ -193,7 +190,7 @@ Partial Class E4_Inventory
 
     End Sub
     Friend WithEvents pnlbuttons As System.Windows.Forms.Panel
-    Friend WithEvents btnedit As System.Windows.Forms.Button
+    Friend WithEvents btnedit As Sash.UI.Controls.SashButton
     Friend WithEvents Panel2 As System.Windows.Forms.Panel
     Friend WithEvents Label1 As System.Windows.Forms.Label
     Friend WithEvents txtsearch As System.Windows.Forms.TextBox

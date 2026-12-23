@@ -22,9 +22,8 @@ Partial Class A9_Report
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.cmbreporttype = New System.Windows.Forms.ComboBox()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.btngenerate = New System.Windows.Forms.Button()
+        Me.cmbreporttype = New Sash.UI.Controls.SashComboBox()
+        Me.btngenerate = New Sash.UI.Controls.SashButton()
         Me.crViewer = New CrystalDecisions.Windows.Forms.CrystalReportViewer()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Panel2 = New System.Windows.Forms.Panel()
@@ -36,33 +35,19 @@ Partial Class A9_Report
         '
         'cmbreporttype
         '
-        Me.cmbreporttype.FormattingEnabled = True
-        Me.cmbreporttype.Location = New System.Drawing.Point(8, 46)
+        Me.cmbreporttype.LabelText = "Report type"
+        Me.cmbreporttype.Location = New System.Drawing.Point(8, 14)
         Me.cmbreporttype.Name = "cmbreporttype"
-        Me.cmbreporttype.Size = New System.Drawing.Size(253, 36)
-        Me.cmbreporttype.TabIndex = 1
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(3, 15)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(121, 28)
-        Me.Label1.TabIndex = 4
-        Me.Label1.Text = "Report Type:"
+        Me.cmbreporttype.Size = New System.Drawing.Size(262, 90)
+        Me.cmbreporttype.TabIndex = 0
         '
         'btngenerate
         '
-        Me.btngenerate.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btngenerate.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btngenerate.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btngenerate.ForeColor = System.Drawing.Color.White
         Me.btngenerate.Location = New System.Drawing.Point(91, 248)
         Me.btngenerate.Name = "btngenerate"
         Me.btngenerate.Size = New System.Drawing.Size(216, 42)
         Me.btngenerate.TabIndex = 5
         Me.btngenerate.Text = "Generate"
-        Me.btngenerate.UseVisualStyleBackColor = False
         '
         'crViewer
         '
@@ -89,7 +74,6 @@ Partial Class A9_Report
         '
         Me.Panel2.BackColor = System.Drawing.Color.White
         Me.Panel2.Controls.Add(Me.cmbreporttype)
-        Me.Panel2.Controls.Add(Me.Label1)
         Me.Panel2.Location = New System.Drawing.Point(12, 12)
         Me.Panel2.Name = "Panel2"
         Me.Panel2.Size = New System.Drawing.Size(280, 210)
@@ -137,9 +121,8 @@ Partial Class A9_Report
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents cmbreporttype As System.Windows.Forms.ComboBox
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents btngenerate As System.Windows.Forms.Button
+    Friend WithEvents cmbreporttype As Sash.UI.Controls.SashComboBox
+    Friend WithEvents btngenerate As Sash.UI.Controls.SashButton
     Friend WithEvents crViewer As CrystalDecisions.Windows.Forms.CrystalReportViewer
     Friend WithEvents Panel1 As System.Windows.Forms.Panel
     Friend WithEvents Panel2 As System.Windows.Forms.Panel

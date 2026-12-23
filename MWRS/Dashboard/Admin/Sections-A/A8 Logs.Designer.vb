@@ -45,8 +45,8 @@ Partial Class A8_Logs
         Me.dtpTo = New System.Windows.Forms.DateTimePicker()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label3 = New System.Windows.Forms.Label()
-        Me.btnFilter = New System.Windows.Forms.Button()
-        Me.btnClear = New System.Windows.Forms.Button()
+        Me.btnFilter = New Sash.UI.Controls.SashButton()
+        Me.btnClear = New Sash.UI.Controls.SashButton()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.tabativity.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.tabativity.SuspendLayout()
@@ -244,28 +244,20 @@ Partial Class A8_Logs
         '
         'btnFilter
         '
-        Me.btnFilter.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnFilter.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnFilter.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnFilter.ForeColor = System.Drawing.Color.White
         Me.btnFilter.Location = New System.Drawing.Point(323, 46)
         Me.btnFilter.Name = "btnFilter"
         Me.btnFilter.Size = New System.Drawing.Size(151, 44)
         Me.btnFilter.TabIndex = 24
         Me.btnFilter.Text = "Filter"
-        Me.btnFilter.UseVisualStyleBackColor = False
         '
         'btnClear
         '
-        Me.btnClear.BackColor = System.Drawing.Color.White
-        Me.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnClear.ForeColor = System.Drawing.Color.RoyalBlue
         Me.btnClear.Location = New System.Drawing.Point(480, 46)
         Me.btnClear.Name = "btnClear"
         Me.btnClear.Size = New System.Drawing.Size(151, 44)
         Me.btnClear.TabIndex = 25
         Me.btnClear.Text = "Clear"
-        Me.btnClear.UseVisualStyleBackColor = False
+        Me.btnClear.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'Panel1
         '
@@ -331,7 +323,7 @@ Partial Class A8_Logs
     Friend WithEvents dtpTo As System.Windows.Forms.DateTimePicker
     Friend WithEvents Label2 As System.Windows.Forms.Label
     Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents btnFilter As System.Windows.Forms.Button
-    Friend WithEvents btnClear As System.Windows.Forms.Button
+    Friend WithEvents btnFilter As Sash.UI.Controls.SashButton
+    Friend WithEvents btnClear As Sash.UI.Controls.SashButton
     Friend WithEvents Panel1 As System.Windows.Forms.Panel
 End Class

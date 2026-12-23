@@ -22,7 +22,7 @@ Partial Class E3_Orders
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.btnchangestatus = New System.Windows.Forms.Button()
+        Me.btnchangestatus = New Sash.UI.Controls.SashButton()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.txtsearch = New System.Windows.Forms.TextBox()
@@ -40,9 +40,9 @@ Partial Class E3_Orders
         Me.ShapeContainer1 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape1 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.pnlbuttons = New System.Windows.Forms.Panel()
-        Me.btnnew = New System.Windows.Forms.Button()
-        Me.btnpayment = New System.Windows.Forms.Button()
-        Me.btnNext = New System.Windows.Forms.Button()
+        Me.btnnew = New Sash.UI.Controls.SashButton()
+        Me.btnpayment = New Sash.UI.Controls.SashButton()
+        Me.btnNext = New Sash.UI.Controls.SashButton()
         Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel2.SuspendLayout()
         Me.pnlbuttons.SuspendLayout()
@@ -51,16 +51,12 @@ Partial Class E3_Orders
         'btnchangestatus
         '
         Me.btnchangestatus.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnchangestatus.BackColor = System.Drawing.Color.White
-        Me.btnchangestatus.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnchangestatus.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnchangestatus.ForeColor = System.Drawing.Color.RoyalBlue
         Me.btnchangestatus.Location = New System.Drawing.Point(888, 57)
         Me.btnchangestatus.Name = "btnchangestatus"
         Me.btnchangestatus.Size = New System.Drawing.Size(237, 42)
         Me.btnchangestatus.TabIndex = 18
         Me.btnchangestatus.Text = "Change Status"
-        Me.btnchangestatus.UseVisualStyleBackColor = False
+        Me.btnchangestatus.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'Panel2
         '
@@ -190,44 +186,30 @@ Partial Class E3_Orders
         '
         'btnnew
         '
-        Me.btnnew.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnnew.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnnew.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnnew.ForeColor = System.Drawing.Color.White
         Me.btnnew.Location = New System.Drawing.Point(1, 1)
         Me.btnnew.Name = "btnnew"
         Me.btnnew.Size = New System.Drawing.Size(234, 42)
         Me.btnnew.TabIndex = 0
         Me.btnnew.Text = "➕ New Order"
-        Me.btnnew.UseVisualStyleBackColor = False
         '
         'btnpayment
         '
         Me.btnpayment.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnpayment.BackColor = System.Drawing.Color.White
-        Me.btnpayment.FlatAppearance.BorderColor = System.Drawing.Color.Green
-        Me.btnpayment.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnpayment.ForeColor = System.Drawing.Color.Green
         Me.btnpayment.Location = New System.Drawing.Point(888, 105)
         Me.btnpayment.Name = "btnpayment"
         Me.btnpayment.Size = New System.Drawing.Size(237, 42)
         Me.btnpayment.TabIndex = 19
         Me.btnpayment.Text = "Add Payment"
-        Me.btnpayment.UseVisualStyleBackColor = False
+        Me.btnpayment.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btnNext
         '
         Me.btnNext.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnNext.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnNext.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnNext.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnNext.ForeColor = System.Drawing.Color.White
         Me.btnNext.Location = New System.Drawing.Point(1002, 641)
         Me.btnNext.Name = "btnNext"
         Me.btnNext.Size = New System.Drawing.Size(123, 42)
         Me.btnNext.TabIndex = 14
         Me.btnNext.Text = "Next"
-        Me.btnNext.UseVisualStyleBackColor = False
         '
         'E3_Orders
         '
@@ -252,7 +234,7 @@ Partial Class E3_Orders
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents btnchangestatus As System.Windows.Forms.Button
+    Friend WithEvents btnchangestatus As Sash.UI.Controls.SashButton
     Friend WithEvents Panel2 As System.Windows.Forms.Panel
     Friend WithEvents Label1 As System.Windows.Forms.Label
     Friend WithEvents txtsearch As System.Windows.Forms.TextBox
@@ -270,7 +252,7 @@ Partial Class E3_Orders
     Friend WithEvents ShapeContainer1 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape1 As Microsoft.VisualBasic.PowerPacks.RectangleShape
     Friend WithEvents pnlbuttons As System.Windows.Forms.Panel
-    Friend WithEvents btnnew As System.Windows.Forms.Button
-    Friend WithEvents btnpayment As System.Windows.Forms.Button
-    Friend WithEvents btnNext As System.Windows.Forms.Button
+    Friend WithEvents btnnew As Sash.UI.Controls.SashButton
+    Friend WithEvents btnpayment As Sash.UI.Controls.SashButton
+    Friend WithEvents btnNext As Sash.UI.Controls.SashButton
 End Class

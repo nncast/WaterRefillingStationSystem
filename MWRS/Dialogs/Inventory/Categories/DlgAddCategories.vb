@@ -1,20 +1,14 @@
-﻿Public Class DlgAddCategories
+﻿Imports Sash.UI.Controls
+
+Public Class DlgAddCategories
     Private Sub btnsave_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnsave.Click
         Dim categoryName As String = txtcategoryname.Text.Trim()
 
-        If categoryName = "" Then
-            MsgBox("Please enter a category name.", MsgBoxStyle.Exclamation)
-            Exit Sub
-        End If
-
-        If categoryName.Length > 50 Then
-            MsgBox("Category name can be at most 50 characters.", MsgBoxStyle.Exclamation)
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(txtcategoryname) Then Exit Sub
 
         ' Check if category already exists
         If CInt(GetValue("SELECT COUNT(*) FROM tblproductcategories WHERE name = @n", P("@n", categoryName))) > 0 Then
-            MsgBox("Category name already exists.", MsgBoxStyle.Exclamation)
+            txtcategoryname.Refuse("This category already exists")
             Exit Sub
         End If
 

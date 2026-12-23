@@ -1,4 +1,6 @@
-﻿Public Class E2_Sales
+﻿Imports Sash.UI.Controls
+
+Public Class E2_Sales
     Public IsUpdateMode As Boolean = False
     Public CurrentOrderID As Integer = 0
 
@@ -32,7 +34,6 @@
         cmbcustomer.SelectedIndex = -1
 
     End Sub
-
 
     ' Load all products into lvproducts
     Public Sub LoadProducts()
@@ -72,7 +73,6 @@
             End Select
         Next
     End Sub
-
 
     ' Load all services into lvservices
     Public Sub LoadServices()
@@ -123,19 +123,10 @@
         Return totalStock - qtyInCart
     End Function
 
-
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
         Try
             ' --- Validation ---
-            If cmbcustomer.SelectedIndex = -1 Then
-                MsgBox("Please select a customer.", MsgBoxStyle.Information, "Validation Error")
-                Exit Sub
-            End If
-
-            If cmbordertype.SelectedIndex = -1 Then
-                MsgBox("Please select an order type (Delivery or Pickup).", MsgBoxStyle.Information, "Validation Error")
-                Exit Sub
-            End If
+            If Not SashField.AllFilled(cmbcustomer, cmbordertype) Then Exit Sub
 
             If lvorderitems.Items.Count = 0 Then
                 MsgBox("No items in the order.", MsgBoxStyle.Information, "Validation Error")
@@ -215,8 +206,6 @@
         UpdateTotal()
     End Sub
 
-
-
     ' Enter on a product adds it, like a double-click; Delete removes the selected cart line.
     Private Sub lvproducts_KeyDown(sender As Object, e As KeyEventArgs) Handles lvproducts.KeyDown
         If e.KeyCode = Keys.Enter Then
@@ -274,7 +263,6 @@
             MsgBox("An error occurred while removing the item: " & ex.Message, MsgBoxStyle.Critical, "Error")
         End Try
     End Sub
-
 
     Private Sub lvorderitems_DoubleClick(sender As Object, e As EventArgs) Handles lvorderitems.DoubleClick
         Try
@@ -343,7 +331,6 @@
             lblorderid.Text = "1"
         End Try
     End Sub
-
 
     Public Sub LoadExistingOrder(orderId As Integer)
         Try
@@ -462,9 +449,6 @@
         End If
     End Sub
 
-
-
-
     ' Centralized control manager for A_Sales form
     Public Sub SetSalesFormState(ByVal mode As String)
         ' mode options: "new", "edit", "view", "reset"
@@ -483,7 +467,7 @@
                 btnremoveitem.Enabled = True
 
                 lvorderitems.Items.Clear()
-                dtpdate.Value = Now
+                dtpdate.Value = Date.Today
                 lbltotalprice.Text = "0.00"
 
                 ' Properly reset dropdowns
@@ -493,6 +477,7 @@
 
                 cmbordertype.SelectedIndex = -1
                 cmbordertype.Text = String.Empty
+                ClearErrors(Me)
 
             Case "edit"
                 ' Editing existing order
@@ -570,7 +555,6 @@
             LoadCustomers()
         End If
     End Sub
-
 
     Private Sub btnNext_Click(sender As Object, e As EventArgs) Handles btnNext.Click
         ' Optional safety check

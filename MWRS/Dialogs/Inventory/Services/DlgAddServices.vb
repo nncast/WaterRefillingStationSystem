@@ -1,6 +1,9 @@
-﻿Public Class DlgAddServices
+﻿Imports Sash.UI.Controls
+
+Public Class DlgAddServices
 
     Private Sub DlgAddServices_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        ClearErrors(Me)
         ' Populate combo box for status
         cmbstatus.Items.Clear()
         cmbstatus.Items.AddRange(New String() {"Active", "Inactive"})
@@ -12,33 +15,15 @@
         Dim price As Decimal
 
         ' --- Validation ---
-        If name = "" Then
-            MsgBox("Service name is required.", MsgBoxStyle.Exclamation)
-            txtservicename.Focus()
-            Exit Sub
-        End If
-
-        If name.Length > 100 Then
-            MsgBox("Service name can be at most 100 characters.", MsgBoxStyle.Exclamation)
-            txtservicename.Focus()
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(txtservicename, txtprice, cmbstatus) Then Exit Sub
 
         If Not Decimal.TryParse(txtprice.Text.Trim(), price) OrElse price < 0 Then
-            MsgBox("Enter a valid numeric price.", MsgBoxStyle.Exclamation)
-            txtprice.Focus()
-            Exit Sub
-        End If
-
-        If cmbstatus.SelectedIndex = -1 Then
-            MsgBox("Select a status.", MsgBoxStyle.Exclamation)
-            cmbstatus.Focus()
+            txtprice.Refuse("Enter a valid price")
             Exit Sub
         End If
 
         If CInt(GetValue("SELECT COUNT(*) FROM tblservices WHERE name = @n", P("@n", name))) > 0 Then
-            MsgBox("A service with this name already exists.", MsgBoxStyle.Exclamation)
-            txtservicename.Focus()
+            txtservicename.Refuse("A service with this name already exists")
             Exit Sub
         End If
 
@@ -57,5 +42,4 @@
         Me.DialogResult = DialogResult.Cancel
         Me.Close()
     End Sub
-
 End Class

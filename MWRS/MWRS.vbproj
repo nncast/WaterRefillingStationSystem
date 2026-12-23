@@ -69,6 +69,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\lib\MySql.Data.dll</HintPath>
     </Reference>
+    <Reference Include="Sash.UI">
+      <HintPath>..\lib\Sash.UI.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Data" />
@@ -118,6 +121,8 @@
   </ItemGroup>
   <ItemGroup>
     <!-- Existing project files -->
+    <Compile Include="ApplicationEvents.vb" />
+    <Compile Include="Ui.vb" />
     <Compile Include="AppIcon.vb" />
     <Compile Include="Conn.vb" />
     <Compile Include="Responsive.vb" />

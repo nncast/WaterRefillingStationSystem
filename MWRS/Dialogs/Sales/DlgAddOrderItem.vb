@@ -1,4 +1,6 @@
-﻿Public Class DlgAddOrderItem
+﻿Imports Sash.UI.Controls
+
+Public Class DlgAddOrderItem
     Public Property CurrentCartQty As Integer = 0
     ' Properties to receive data
     Public Property ProductID As Integer
@@ -28,7 +30,7 @@
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
         If nudqty.Value > StockQty Then
-            MsgBox("Only " & Math.Max(0, StockQty) & " in stock for " & PName & ".", MsgBoxStyle.Exclamation, "Stock Limit")
+            nudqty.Refuse("Only " & Math.Max(0, StockQty) & " in stock")
             Exit Sub
         End If
 

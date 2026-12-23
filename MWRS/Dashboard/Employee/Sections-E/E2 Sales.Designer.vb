@@ -23,11 +23,10 @@ Partial Class E2_Sales
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.btnsave = New System.Windows.Forms.Button()
+        Me.btnsave = New Sash.UI.Controls.SashButton()
         Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.cmbordertype = New System.Windows.Forms.ComboBox()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.btnremoveitem = New System.Windows.Forms.Button()
+        Me.cmbordertype = New Sash.UI.Controls.SashComboBox()
+        Me.btnremoveitem = New Sash.UI.Controls.SashButton()
         Me.lblorderid = New System.Windows.Forms.Label()
         Me.Label5 = New System.Windows.Forms.Label()
         Me.lvorderitems = New System.Windows.Forms.ListView()
@@ -39,14 +38,12 @@ Partial Class E2_Sales
         Me.oid = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.psid = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.pstype = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.dtpdate = New System.Windows.Forms.DateTimePicker()
+        Me.dtpdate = New Sash.UI.Controls.SashDateBox()
         Me.lbltotalprice = New System.Windows.Forms.Label()
         Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
-        Me.cmbcustomer = New System.Windows.Forms.ComboBox()
-        Me.btnaddcustomer = New System.Windows.Forms.Button()
-        Me.Label1 = New System.Windows.Forms.Label()
+        Me.cmbcustomer = New Sash.UI.Controls.SashComboBox()
+        Me.btnaddcustomer = New Sash.UI.Controls.SashButton()
         Me.ShapeContainer1 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape1 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.Panel3 = New System.Windows.Forms.Panel()
@@ -65,7 +62,7 @@ Partial Class E2_Sales
         Me.sname = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.sprice = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.sstatus = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.btnNext = New System.Windows.Forms.Button()
+        Me.btnNext = New Sash.UI.Controls.SashButton()
         Me.Panel1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.Panel1.SuspendLayout()
         Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
@@ -92,22 +89,16 @@ Partial Class E2_Sales
         'btnsave
         '
         Me.btnsave.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.btnsave.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnsave.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnsave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnsave.ForeColor = System.Drawing.Color.White
         Me.btnsave.Location = New System.Drawing.Point(328, 621)
         Me.btnsave.Name = "btnsave"
         Me.btnsave.Size = New System.Drawing.Size(123, 42)
         Me.btnsave.TabIndex = 11
         Me.btnsave.Text = "Save"
-        Me.btnsave.UseVisualStyleBackColor = False
         '
         'Panel2
         '
         Me.Panel2.BackColor = System.Drawing.Color.White
         Me.Panel2.Controls.Add(Me.cmbordertype)
-        Me.Panel2.Controls.Add(Me.Label7)
         Me.Panel2.Controls.Add(Me.btnremoveitem)
         Me.Panel2.Controls.Add(Me.lblorderid)
         Me.Panel2.Controls.Add(Me.Label5)
@@ -115,11 +106,9 @@ Partial Class E2_Sales
         Me.Panel2.Controls.Add(Me.dtpdate)
         Me.Panel2.Controls.Add(Me.lbltotalprice)
         Me.Panel2.Controls.Add(Me.Label4)
-        Me.Panel2.Controls.Add(Me.Label3)
         Me.Panel2.Controls.Add(Me.Label2)
         Me.Panel2.Controls.Add(Me.cmbcustomer)
         Me.Panel2.Controls.Add(Me.btnaddcustomer)
-        Me.Panel2.Controls.Add(Me.Label1)
         Me.Panel2.Location = New System.Drawing.Point(12, 34)
         Me.Panel2.Name = "Panel2"
         Me.Panel2.Size = New System.Drawing.Size(446, 556)
@@ -127,41 +116,27 @@ Partial Class E2_Sales
         '
         'cmbordertype
         '
-        Me.cmbordertype.FormattingEnabled = True
-        Me.cmbordertype.Location = New System.Drawing.Point(113, 203)
+        Me.cmbordertype.LabelText = "Order type"
+        Me.cmbordertype.Location = New System.Drawing.Point(276, 124)
         Me.cmbordertype.Name = "cmbordertype"
-        Me.cmbordertype.Size = New System.Drawing.Size(121, 36)
-        Me.cmbordertype.TabIndex = 12
-        '
-        'Label7
-        '
-        Me.Label7.AutoSize = True
-        Me.Label7.Location = New System.Drawing.Point(8, 203)
-        Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(113, 28)
-        Me.Label7.TabIndex = 13
-        Me.Label7.Text = "Order Type:"
+        Me.cmbordertype.Size = New System.Drawing.Size(163, 90)
+        Me.cmbordertype.TabIndex = 3
         '
         'btnremoveitem
         '
-        Me.btnremoveitem.BackColor = System.Drawing.Color.White
-        Me.btnremoveitem.FlatAppearance.BorderColor = System.Drawing.Color.Firebrick
-        Me.btnremoveitem.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnremoveitem.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnremoveitem.ForeColor = System.Drawing.Color.Firebrick
-        Me.btnremoveitem.Location = New System.Drawing.Point(316, 201)
+        Me.btnremoveitem.Location = New System.Drawing.Point(316, 86)
         Me.btnremoveitem.Name = "btnremoveitem"
-        Me.btnremoveitem.Size = New System.Drawing.Size(123, 36)
+        Me.btnremoveitem.Size = New System.Drawing.Size(123, 34)
         Me.btnremoveitem.TabIndex = 11
         Me.btnremoveitem.Text = "Remove"
-        Me.btnremoveitem.UseVisualStyleBackColor = False
+        Me.btnremoveitem.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'lblorderid
         '
         Me.lblorderid.AutoSize = True
         Me.lblorderid.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblorderid.ForeColor = System.Drawing.Color.MidnightBlue
-        Me.lblorderid.Location = New System.Drawing.Point(127, 129)
+        Me.lblorderid.Location = New System.Drawing.Point(127, 92)
         Me.lblorderid.Name = "lblorderid"
         Me.lblorderid.Size = New System.Drawing.Size(24, 28)
         Me.lblorderid.TabIndex = 6
@@ -172,7 +147,7 @@ Partial Class E2_Sales
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label5.ForeColor = System.Drawing.Color.MidnightBlue
-        Me.Label5.Location = New System.Drawing.Point(70, 129)
+        Me.Label5.Location = New System.Drawing.Point(70, 92)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(81, 28)
         Me.Label5.TabIndex = 10
@@ -184,9 +159,9 @@ Partial Class E2_Sales
         Me.lvorderitems.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.num, Me.ordername, Me.orderqty, Me.orderprice, Me.total, Me.oid, Me.psid, Me.pstype})
         Me.lvorderitems.FullRowSelect = True
         Me.lvorderitems.GridLines = True
-        Me.lvorderitems.Location = New System.Drawing.Point(13, 242)
+        Me.lvorderitems.Location = New System.Drawing.Point(13, 216)
         Me.lvorderitems.Name = "lvorderitems"
-        Me.lvorderitems.Size = New System.Drawing.Size(426, 272)
+        Me.lvorderitems.Size = New System.Drawing.Size(426, 298)
         Me.lvorderitems.Sorting = System.Windows.Forms.SortOrder.Ascending
         Me.lvorderitems.TabIndex = 3
         Me.lvorderitems.UseCompatibleStateImageBehavior = False
@@ -231,12 +206,12 @@ Partial Class E2_Sales
         '
         'dtpdate
         '
-        Me.dtpdate.CustomFormat = "yyyy/MM/dd"
-        Me.dtpdate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.dtpdate.Location = New System.Drawing.Point(62, 166)
+        Me.dtpdate.Format = "yyyy-MM-dd"
+        Me.dtpdate.LabelText = "Date"
+        Me.dtpdate.Location = New System.Drawing.Point(13, 124)
         Me.dtpdate.Name = "dtpdate"
-        Me.dtpdate.Size = New System.Drawing.Size(172, 34)
-        Me.dtpdate.TabIndex = 9
+        Me.dtpdate.Size = New System.Drawing.Size(253, 90)
+        Me.dtpdate.TabIndex = 2
         Me.dtpdate.Value = New Date(2025, 10, 28, 19, 38, 35, 0)
         '
         'lbltotalprice
@@ -258,19 +233,10 @@ Partial Class E2_Sales
         Me.Label4.TabIndex = 5
         Me.Label4.Text = "Total Amount:"
         '
-        'Label3
-        '
-        Me.Label3.AutoSize = True
-        Me.Label3.Location = New System.Drawing.Point(8, 166)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(62, 28)
-        Me.Label3.TabIndex = 4
-        Me.Label3.Text = "Date :"
-        '
         'Label2
         '
         Me.Label2.AutoSize = True
-        Me.Label2.Location = New System.Drawing.Point(8, 129)
+        Me.Label2.Location = New System.Drawing.Point(8, 92)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(67, 28)
         Me.Label2.TabIndex = 3
@@ -278,34 +244,19 @@ Partial Class E2_Sales
         '
         'cmbcustomer
         '
-        Me.cmbcustomer.FormattingEnabled = True
-        Me.cmbcustomer.Location = New System.Drawing.Point(13, 31)
+        Me.cmbcustomer.LabelText = "Customer"
+        Me.cmbcustomer.Location = New System.Drawing.Point(13, 0)
         Me.cmbcustomer.Name = "cmbcustomer"
-        Me.cmbcustomer.Size = New System.Drawing.Size(293, 36)
-        Me.cmbcustomer.TabIndex = 1
+        Me.cmbcustomer.Size = New System.Drawing.Size(293, 90)
+        Me.cmbcustomer.TabIndex = 0
         '
         'btnaddcustomer
         '
-        Me.btnaddcustomer.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnaddcustomer.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnaddcustomer.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnaddcustomer.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnaddcustomer.ForeColor = System.Drawing.Color.White
-        Me.btnaddcustomer.Location = New System.Drawing.Point(316, 30)
+        Me.btnaddcustomer.Location = New System.Drawing.Point(316, 28)
         Me.btnaddcustomer.Name = "btnaddcustomer"
-        Me.btnaddcustomer.Size = New System.Drawing.Size(71, 29)
+        Me.btnaddcustomer.Size = New System.Drawing.Size(71, 40)
         Me.btnaddcustomer.TabIndex = 1
         Me.btnaddcustomer.Text = "➕ 👤"
-        Me.btnaddcustomer.UseVisualStyleBackColor = False
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(8, 0)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(172, 28)
-        Me.Label1.TabIndex = 2
-        Me.Label1.Text = "Select a Customer:"
         '
         'ShapeContainer1
         '
@@ -456,16 +407,11 @@ Partial Class E2_Sales
         'btnNext
         '
         Me.btnNext.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnNext.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnNext.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnNext.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnNext.ForeColor = System.Drawing.Color.White
-        Me.btnNext.Location = New System.Drawing.Point(1002, 642)
+        Me.btnNext.Location = New System.Drawing.Point(1002, 641)
         Me.btnNext.Name = "btnNext"
         Me.btnNext.Size = New System.Drawing.Size(123, 42)
         Me.btnNext.TabIndex = 14
         Me.btnNext.Text = "Next"
-        Me.btnNext.UseVisualStyleBackColor = False
         '
         'E2_Sales
         '
@@ -492,11 +438,10 @@ Partial Class E2_Sales
 
     End Sub
     Friend WithEvents Panel1 As System.Windows.Forms.Panel
-    Friend WithEvents btnsave As System.Windows.Forms.Button
+    Friend WithEvents btnsave As Sash.UI.Controls.SashButton
     Friend WithEvents Panel2 As System.Windows.Forms.Panel
-    Friend WithEvents cmbordertype As System.Windows.Forms.ComboBox
-    Friend WithEvents Label7 As System.Windows.Forms.Label
-    Friend WithEvents btnremoveitem As System.Windows.Forms.Button
+    Friend WithEvents cmbordertype As Sash.UI.Controls.SashComboBox
+    Friend WithEvents btnremoveitem As Sash.UI.Controls.SashButton
     Friend WithEvents lblorderid As System.Windows.Forms.Label
     Friend WithEvents Label5 As System.Windows.Forms.Label
     Friend WithEvents lvorderitems As System.Windows.Forms.ListView
@@ -508,14 +453,12 @@ Partial Class E2_Sales
     Friend WithEvents oid As System.Windows.Forms.ColumnHeader
     Friend WithEvents psid As System.Windows.Forms.ColumnHeader
     Friend WithEvents pstype As System.Windows.Forms.ColumnHeader
-    Friend WithEvents dtpdate As System.Windows.Forms.DateTimePicker
+    Friend WithEvents dtpdate As Sash.UI.Controls.SashDateBox
     Friend WithEvents lbltotalprice As System.Windows.Forms.Label
     Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Label3 As System.Windows.Forms.Label
     Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents cmbcustomer As System.Windows.Forms.ComboBox
-    Friend WithEvents btnaddcustomer As System.Windows.Forms.Button
-    Friend WithEvents Label1 As System.Windows.Forms.Label
+    Friend WithEvents cmbcustomer As Sash.UI.Controls.SashComboBox
+    Friend WithEvents btnaddcustomer As Sash.UI.Controls.SashButton
     Friend WithEvents ShapeContainer1 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape1 As Microsoft.VisualBasic.PowerPacks.RectangleShape
     Friend WithEvents Panel3 As System.Windows.Forms.Panel
@@ -534,5 +477,5 @@ Partial Class E2_Sales
     Friend WithEvents sname As System.Windows.Forms.ColumnHeader
     Friend WithEvents sprice As System.Windows.Forms.ColumnHeader
     Friend WithEvents sstatus As System.Windows.Forms.ColumnHeader
-    Friend WithEvents btnNext As System.Windows.Forms.Button
+    Friend WithEvents btnNext As Sash.UI.Controls.SashButton
 End Class

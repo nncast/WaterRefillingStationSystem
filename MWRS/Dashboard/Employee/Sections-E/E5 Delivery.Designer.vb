@@ -45,16 +45,14 @@ Partial Class E5_Delivery
         Me.totalamount = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.balance = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.dtpDeliveryDate = New System.Windows.Forms.DateTimePicker()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.cmbDeliveryPerson = New System.Windows.Forms.ComboBox()
+        Me.dtpDeliveryDate = New Sash.UI.Controls.SashDateBox()
+        Me.cmbDeliveryPerson = New Sash.UI.Controls.SashComboBox()
         Me.txtsearchready = New System.Windows.Forms.TextBox()
         Me.ShapeContainer1 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape3 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.RectangleShape1 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.pnlbuttons = New System.Windows.Forms.Panel()
-        Me.btnAssignDelivery = New System.Windows.Forms.Button()
+        Me.btnAssignDelivery = New Sash.UI.Controls.SashButton()
         Me.Panel3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel3.SuspendLayout()
         Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
@@ -262,48 +260,28 @@ Partial Class E5_Delivery
         'Panel1
         '
         Me.Panel1.BackColor = System.Drawing.Color.White
-        Me.Panel1.Controls.Add(Me.Label3)
         Me.Panel1.Controls.Add(Me.dtpDeliveryDate)
-        Me.Panel1.Controls.Add(Me.Label1)
         Me.Panel1.Controls.Add(Me.cmbDeliveryPerson)
         Me.Panel1.Location = New System.Drawing.Point(12, 12)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(426, 289)
         Me.Panel1.TabIndex = 2
         '
-        'Label3
-        '
-        Me.Label3.AutoSize = True
-        Me.Label3.Location = New System.Drawing.Point(3, 67)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(133, 28)
-        Me.Label3.TabIndex = 3
-        Me.Label3.Text = "Delivery Date:"
-        '
         'dtpDeliveryDate
         '
-        Me.dtpDeliveryDate.CustomFormat = "yyyy-MM-dd"
-        Me.dtpDeliveryDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom
-        Me.dtpDeliveryDate.Location = New System.Drawing.Point(159, 62)
+        Me.dtpDeliveryDate.Format = "yyyy-MM-dd"
+        Me.dtpDeliveryDate.LabelText = "Delivery date"
+        Me.dtpDeliveryDate.Location = New System.Drawing.Point(3, 102)
         Me.dtpDeliveryDate.Name = "dtpDeliveryDate"
-        Me.dtpDeliveryDate.Size = New System.Drawing.Size(157, 34)
-        Me.dtpDeliveryDate.TabIndex = 2
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(3, 7)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(150, 28)
-        Me.Label1.TabIndex = 1
-        Me.Label1.Text = "Delivery Person:"
+        Me.dtpDeliveryDate.Size = New System.Drawing.Size(410, 90)
+        Me.dtpDeliveryDate.TabIndex = 1
         '
         'cmbDeliveryPerson
         '
-        Me.cmbDeliveryPerson.FormattingEnabled = True
-        Me.cmbDeliveryPerson.Location = New System.Drawing.Point(159, 4)
+        Me.cmbDeliveryPerson.LabelText = "Delivery person"
+        Me.cmbDeliveryPerson.Location = New System.Drawing.Point(3, 4)
         Me.cmbDeliveryPerson.Name = "cmbDeliveryPerson"
-        Me.cmbDeliveryPerson.Size = New System.Drawing.Size(254, 36)
+        Me.cmbDeliveryPerson.Size = New System.Drawing.Size(410, 90)
         Me.cmbDeliveryPerson.TabIndex = 0
         '
         'txtsearchready
@@ -359,16 +337,11 @@ Partial Class E5_Delivery
         '
         'btnAssignDelivery
         '
-        Me.btnAssignDelivery.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnAssignDelivery.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnAssignDelivery.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnAssignDelivery.ForeColor = System.Drawing.Color.White
         Me.btnAssignDelivery.Location = New System.Drawing.Point(261, 0)
         Me.btnAssignDelivery.Name = "btnAssignDelivery"
         Me.btnAssignDelivery.Size = New System.Drawing.Size(234, 42)
         Me.btnAssignDelivery.TabIndex = 0
         Me.btnAssignDelivery.Text = "➕ Assign Delivery"
-        Me.btnAssignDelivery.UseVisualStyleBackColor = False
         '
         'E5_Delivery
         '
@@ -418,14 +391,12 @@ Partial Class E5_Delivery
     Friend WithEvents totalamount As System.Windows.Forms.ColumnHeader
     Friend WithEvents balance As System.Windows.Forms.ColumnHeader
     Friend WithEvents Panel1 As System.Windows.Forms.Panel
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents dtpDeliveryDate As System.Windows.Forms.DateTimePicker
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents cmbDeliveryPerson As System.Windows.Forms.ComboBox
+    Friend WithEvents dtpDeliveryDate As Sash.UI.Controls.SashDateBox
+    Friend WithEvents cmbDeliveryPerson As Sash.UI.Controls.SashComboBox
     Friend WithEvents txtsearchready As System.Windows.Forms.TextBox
     Friend WithEvents ShapeContainer1 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape3 As Microsoft.VisualBasic.PowerPacks.RectangleShape
     Friend WithEvents RectangleShape1 As Microsoft.VisualBasic.PowerPacks.RectangleShape
     Friend WithEvents pnlbuttons As System.Windows.Forms.Panel
-    Friend WithEvents btnAssignDelivery As System.Windows.Forms.Button
+    Friend WithEvents btnAssignDelivery As Sash.UI.Controls.SashButton
 End Class

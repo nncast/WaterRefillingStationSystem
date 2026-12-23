@@ -1,8 +1,12 @@
-﻿Public Class DlgEditInventoryTransaction
+﻿Imports Sash.UI.Controls
+
+Public Class DlgEditInventoryTransaction
     Public Property TransactionId As Integer
     Private dtProducts As New DataTable()
+    Private transTime As TimeSpan    ' the date box holds no time of day, so the recorded one is kept here
 
     Private Sub DlgEditInventoryTransaction_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        ClearErrors(Me)
         ' The designer default maximum of 100 cut larger quantities down when loading.
         nudqty.Maximum = 1000000
 
@@ -21,13 +25,11 @@
         cmbproduct.DataSource = dtProducts
         cmbproduct.DisplayMember = "name"
         cmbproduct.ValueMember = "productid"
-        cmbproduct.DropDownStyle = ComboBoxStyle.DropDownList
         cmbproduct.SelectedIndex = -1
     End Sub
 
     ' ---------------- LOAD TRANSACTION TYPES ----------------
     Private Sub LoadTransType()
-        cmbtranstype.DropDownStyle = ComboBoxStyle.DropDownList
         cmbtranstype.Items.Clear()
         cmbtranstype.Items.Add("Stock In")
         cmbtranstype.Items.Add("Stock Out")
@@ -73,19 +75,17 @@
                         End If
 
                         dtptransdate.Value = transdate
+                        transTime = transdate.TimeOfDay
                         txtremarks.Text = remarks
                     End Sub)
     End Sub
 
     ' ---------------- UPDATE TRANSACTION ----------------
     Private Sub btnupdate_Click(sender As Object, e As EventArgs) Handles btnupdate.Click
-        If cmbproduct.SelectedIndex = -1 OrElse cmbtranstype.SelectedIndex = -1 Then
-            MsgBox("Please fill all required fields.", MsgBoxStyle.Exclamation)
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(cmbproduct, cmbtranstype, dtptransdate) Then Exit Sub
 
         If nudqty.Value <= 0 Then
-            MsgBox("Quantity must be greater than zero.", MsgBoxStyle.Exclamation)
+            nudqty.Refuse("Must be more than 0")
             Exit Sub
         End If
 
@@ -95,7 +95,7 @@
         Dim remarks As String = txtremarks.Text.Trim()
 
         If IsOrderTransaction(remarks) Then
-            MsgBox("Remarks like """ & remarks & """ are reserved for stock moved by orders. Please describe this transaction differently.", MsgBoxStyle.Exclamation)
+            txtremarks.Refuse("Orders use this wording, please change it")
             Exit Sub
         End If
 
@@ -126,7 +126,7 @@
 
             ' --- Update transaction record ---
             Execute("UPDATE tblinventorytransactions SET productid = @p, transtype = @t, qty = @q, transdate = @d, remarks = @r WHERE transid = @id",
-                    P("@p", newProductId), P("@t", newType), P("@q", newQty), P("@d", dtptransdate.Value), P("@r", remarks), P("@id", TransactionId))
+                    P("@p", newProductId), P("@t", newType), P("@q", newQty), P("@d", dtptransdate.Value.Value.Add(transTime)), P("@r", remarks), P("@id", TransactionId))
             LogActivity("Inventory", "Updated Transaction", TransactionId)
             CommitTransaction()
         Catch ex As Exception
@@ -154,7 +154,6 @@
         Execute("UPDATE tblproducts SET stockqty = stockqty + @c WHERE productid = @p", P("@c", change), P("@p", productId))
     End Sub
 
-
     ' ---------------- CANCEL ----------------
     Private Sub btncancel_Click(sender As Object, e As EventArgs) Handles btncancel.Click
         If MsgBox("Cancel editing this transaction?", MsgBoxStyle.YesNo + MsgBoxStyle.Question) = MsgBoxResult.Yes Then
@@ -162,5 +161,4 @@
             Me.Close()
         End If
     End Sub
-
 End Class

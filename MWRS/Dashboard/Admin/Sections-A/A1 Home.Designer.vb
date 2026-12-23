@@ -35,10 +35,10 @@ Partial Class A1_Home
         Me.RectangleShape1 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.Panel3 = New System.Windows.Forms.Panel()
         Me.Panel8 = New System.Windows.Forms.Panel()
-        Me.btnupdateinventory = New System.Windows.Forms.Button()
-        Me.btnnewdelivery = New System.Windows.Forms.Button()
-        Me.btnnewsale = New System.Windows.Forms.Button()
-        Me.btnnewcustomer = New System.Windows.Forms.Button()
+        Me.btnupdateinventory = New Sash.UI.Controls.SashButton()
+        Me.btnnewdelivery = New Sash.UI.Controls.SashButton()
+        Me.btnnewsale = New Sash.UI.Controls.SashButton()
+        Me.btnnewcustomer = New Sash.UI.Controls.SashButton()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.ShapeContainer2 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape2 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
@@ -195,55 +195,35 @@ Partial Class A1_Home
         '
         'btnupdateinventory
         '
-        Me.btnupdateinventory.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnupdateinventory.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnupdateinventory.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnupdateinventory.ForeColor = System.Drawing.Color.White
         Me.btnupdateinventory.Location = New System.Drawing.Point(20, 273)
         Me.btnupdateinventory.Name = "btnupdateinventory"
         Me.btnupdateinventory.Size = New System.Drawing.Size(208, 42)
         Me.btnupdateinventory.TabIndex = 8
         Me.btnupdateinventory.Text = "Update Inventory"
-        Me.btnupdateinventory.UseVisualStyleBackColor = False
         '
         'btnnewdelivery
         '
-        Me.btnnewdelivery.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnnewdelivery.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnnewdelivery.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnnewdelivery.ForeColor = System.Drawing.Color.White
         Me.btnnewdelivery.Location = New System.Drawing.Point(20, 141)
         Me.btnnewdelivery.Name = "btnnewdelivery"
         Me.btnnewdelivery.Size = New System.Drawing.Size(208, 42)
         Me.btnnewdelivery.TabIndex = 7
         Me.btnnewdelivery.Text = "➕ New Delivery"
-        Me.btnnewdelivery.UseVisualStyleBackColor = False
         '
         'btnnewsale
         '
-        Me.btnnewsale.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnnewsale.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnnewsale.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnnewsale.ForeColor = System.Drawing.Color.White
         Me.btnnewsale.Location = New System.Drawing.Point(20, 75)
         Me.btnnewsale.Name = "btnnewsale"
         Me.btnnewsale.Size = New System.Drawing.Size(208, 42)
         Me.btnnewsale.TabIndex = 6
         Me.btnnewsale.Text = "➕ New Sale"
-        Me.btnnewsale.UseVisualStyleBackColor = False
         '
         'btnnewcustomer
         '
-        Me.btnnewcustomer.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnnewcustomer.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnnewcustomer.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnnewcustomer.ForeColor = System.Drawing.Color.White
         Me.btnnewcustomer.Location = New System.Drawing.Point(20, 207)
         Me.btnnewcustomer.Name = "btnnewcustomer"
         Me.btnnewcustomer.Size = New System.Drawing.Size(208, 42)
         Me.btnnewcustomer.TabIndex = 5
         Me.btnnewcustomer.Text = "➕ New Customer"
-        Me.btnnewcustomer.UseVisualStyleBackColor = False
         '
         'Label1
         '
@@ -611,7 +591,7 @@ Partial Class A1_Home
     Friend WithEvents RectangleShape4 As Microsoft.VisualBasic.PowerPacks.RectangleShape
     Friend WithEvents Panel8 As System.Windows.Forms.Panel
     Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents btnnewcustomer As System.Windows.Forms.Button
+    Friend WithEvents btnnewcustomer As Sash.UI.Controls.SashButton
     Friend WithEvents DataChart As System.Windows.Forms.DataVisualization.Charting.Chart
     Friend WithEvents Label5 As System.Windows.Forms.Label
     Friend WithEvents Label4 As System.Windows.Forms.Label
@@ -629,7 +609,7 @@ Partial Class A1_Home
     Friend WithEvents cmbperiod As System.Windows.Forms.ComboBox
     Friend WithEvents Label6 As System.Windows.Forms.Label
     Friend WithEvents cmbtype As System.Windows.Forms.ComboBox
-    Friend WithEvents btnnewsale As System.Windows.Forms.Button
-    Friend WithEvents btnupdateinventory As System.Windows.Forms.Button
-    Friend WithEvents btnnewdelivery As System.Windows.Forms.Button
+    Friend WithEvents btnnewsale As Sash.UI.Controls.SashButton
+    Friend WithEvents btnupdateinventory As Sash.UI.Controls.SashButton
+    Friend WithEvents btnnewdelivery As Sash.UI.Controls.SashButton
 End Class
