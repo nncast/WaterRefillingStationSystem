@@ -22,7 +22,7 @@
 **Mangalos Water Refilling Station** is a desktop-based **VB.NET** monitoring system designed to automate and monitor daily operations of a water refilling business.
 The system centralizes **sales, inventory, customer debts, and delivery records**, replacing manual logs and spreadsheets with a structured digital solution.
 
-> **Current version: v0.4.0**. New fields and buttons, and each mistake is explained under its field. See [Releases](https://github.com/nncast/vb.net-water-refilling-station/releases) for what changed in each version.
+> **Current version: v0.4.0**. New fields and buttons that explain missing and wrong values right under the field. See [Releases](https://github.com/nncast/vb.net-water-refilling-station/releases) for what changed in each version.
 
 <p align="center">
   <img src="assets/screenshots/login.png" width="400" alt="The login window"/>
@@ -58,7 +58,7 @@ The system centralizes **sales, inventory, customer debts, and delivery records*
 - Customer debt tracking with paid and pending status
 - Separate address fields (Barangay and Purok) for accurate delivery records
 - Role-based access for admin and employees
-- A mistake is explained right under the field it is in, and what you typed stays
+- Missing and wrong values are explained right under their field, and what you typed stays
 
 ## Development environment
 
