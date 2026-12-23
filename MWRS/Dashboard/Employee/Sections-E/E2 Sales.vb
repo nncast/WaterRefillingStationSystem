@@ -126,7 +126,8 @@ Public Class E2_Sales
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
         Try
             ' --- Validation ---
-            If Not SashField.AllFilled(cmbcustomer, cmbordertype) Then Exit Sub
+            RefreshSaleDate(dtpdate)
+            If Not SashField.AllFilled(cmbcustomer, cmbordertype, dtpdate) Then Exit Sub
 
             If lvorderitems.Items.Count = 0 Then
                 MsgBox("No items in the order.", MsgBoxStyle.Information, "Validation Error")
@@ -135,7 +136,7 @@ Public Class E2_Sales
 
             ' Saves the order, its items, stock, sale and customer balance in one
             ' transaction, recorded under the logged-in user.
-            Dim ids As Integer() = CreateOrder(CInt(cmbcustomer.SelectedValue), cmbordertype.Text, ReadCart(lvorderitems))
+            Dim ids As Integer() = CreateOrder(CInt(cmbcustomer.SelectedValue), cmbordertype.Text, dtpdate.Value.Value, ReadCart(lvorderitems))
 
             ' --- Feedback & reset form ---
             Toast.Notify("Order #" & ids(0) & " and sale #" & ids(1) & " saved.")
@@ -144,12 +145,17 @@ Public Class E2_Sales
             lbltotalprice.Text = "0.00"
             cmbcustomer.SelectedIndex = -1
             cmbordertype.SelectedIndex = -1
+            StartSaleDate(dtpdate)
             LoadProducts()
             LoadNextOrderID()
 
         Catch ex As Exception
             MsgBox("An error occurred while saving the order: " & ex.Message, MsgBoxStyle.Critical, "Error")
         End Try
+    End Sub
+
+    Private Sub dtpdate_Enter(sender As Object, e As EventArgs) Handles dtpdate.Enter
+        If btnsave.Visible Then RefreshSaleDate(dtpdate)
     End Sub
 
     Private Sub lvproducts_DoubleClick(sender As Object, e As EventArgs) Handles lvproducts.DoubleClick
@@ -467,7 +473,7 @@ Public Class E2_Sales
                 btnremoveitem.Enabled = True
 
                 lvorderitems.Items.Clear()
-                dtpdate.Value = Date.Today
+                StartSaleDate(dtpdate)
                 lbltotalprice.Text = "0.00"
 
                 ' Properly reset dropdowns

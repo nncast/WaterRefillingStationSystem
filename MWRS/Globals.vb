@@ -37,6 +37,25 @@ Module Globals
         Next
     End Sub
 
+    ' Sets the date box of the Sales page to today. Nothing later can be entered.
+    Public Sub StartSaleDate(box As SashDateBox)
+        box.MinDate = New Date(2000, 1, 1)
+        box.MaxDate = Date.Today
+        box.Value = Date.Today
+        box.ErrorText = ""
+    End Sub
+
+    ' For a page left open past midnight. A box still on the day it started with was
+    ' not set by anyone, so it moves on to today; a day the user chose stays.
+    Public Sub RefreshSaleDate(box As SashDateBox)
+        If Not box.MaxDate.HasValue OrElse box.MaxDate.Value = Date.Today Then Exit Sub
+        If box.Value.HasValue AndAlso box.Value.Value = box.MaxDate.Value Then
+            StartSaleDate(box)
+        Else
+            box.MaxDate = Date.Today
+        End If
+    End Sub
+
     Public Function Truncate(text As String, maxLength As Integer) As String
         If text Is Nothing Then Return ""
         Return If(text.Length > maxLength, text.Substring(0, maxLength), text)
