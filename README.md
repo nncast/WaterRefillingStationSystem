@@ -31,6 +31,7 @@ The system centralizes **sales, inventory, customer debts, and delivery records*
   <img src="assets/screenshots/inventory.png" width="400" alt="Inventory with low stock marked"/>
   <img src="assets/screenshots/customers.png" width="400" alt="Customer records"/>
   <img src="assets/screenshots/dialog-product.png" width="400" alt="The new product dialog"/>
+  <img src="assets/screenshots/report.png" width="400" alt="The Sales report with its filters"/>
 </p>
 
 ## Features
@@ -81,7 +82,7 @@ The system centralizes **sales, inventory, customer debts, and delivery records*
 | MySQL client (SQLYog, phpMyAdmin, or MySQL Workbench) | [SQLYog](https://github.com/webyog/sqlyog-community/wiki/Downloads) |
 | MySQL .NET Connector (`MySql.Data.dll`) | Included in `lib/` (from [Connector/NET](https://dev.mysql.com/downloads/connector/net/)) |
 | Sash.UI (`Sash.UI.dll`) | Included in `lib/` (from [Sash](https://github.com/nncast/sash/releases)) |
-| SAP Crystal Reports (only for the Report screen) | [SAP downloads](https://origin.softwaredownloads.sap.com/public/site/index.html) — runtime 32-bit to run, developer version for Visual Studio to build |
+| SAP Crystal Reports (only for the Report screen) | [SAP downloads](https://origin.softwaredownloads.sap.com/public/site/index.html) — 64-bit runtime to run, developer version for Visual Studio to build |
 
 ## Setup and run instructions
 
@@ -113,12 +114,14 @@ Sign in with `admin` / `admin`, then change the password under **Users** (at lea
 
 ### Reports (optional)
 
-The **Report** screen uses SAP Crystal Reports. To use it, install the **SAP Crystal Reports runtime for .NET Framework, 32-bit**, version 13.0.4000 or later
-(`CRRuntime_32bit_13_0_*.msi`, from [SAP's download page](https://origin.softwaredownloads.sap.com/public/site/index.html) —
-pick *SAP Crystal Reports, version for Visual Studio*). The reports read their data through the data source they were designed
-with, `POSMWRS` (a 32-bit MySQL ODBC data source pointing to `dbmwrs`); if yours has another name, set `ReportServer` in
-`MWRS.exe.config`. The database name, user and password come from the `MwrsDb` connection string. Without the runtime everything
-else works, and **Report** tells you what to install.
+The **Report** screen makes a Sales report and an Inventory report that you can print or export. Sales can be filtered by
+period or dates, customer, order type, payment and staff; inventory by category, stock level and status. Cancelled orders are left out.
+
+It uses SAP Crystal Reports. Install the **SAP Crystal Reports runtime for .NET Framework, 64-bit**, version 13.0.4000 or later
+(`CR Runtime 64-bit MSI`, from [SAP's download page](https://origin.softwaredownloads.sap.com/public/site/index.html), under
+*SAP Crystal Reports, version for Visual Studio*; SAP asks for a free account). On 32-bit Windows the app needs the 32-bit runtime,
+which SAP last released as SP39. The reports use the same `MwrsDb` connection as the rest of the app, so there is no ODBC data source
+to set up. Without the runtime everything else works, and **Report** tells you what to install.
 
 To build from source you also need *SAP Crystal Reports, developer version for Microsoft Visual Studio* from the same page.
 
