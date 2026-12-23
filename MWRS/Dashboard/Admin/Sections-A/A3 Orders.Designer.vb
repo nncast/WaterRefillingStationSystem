@@ -38,13 +38,13 @@ Partial Class A3_Orders
         Me.odate = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ShapeContainer1 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape1 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
-        Me.btnpayment = New System.Windows.Forms.Button()
-        Me.btnedit = New System.Windows.Forms.Button()
+        Me.btnpayment = New Sash.UI.Controls.SashButton()
+        Me.btnedit = New Sash.UI.Controls.SashButton()
         Me.pnlbuttons = New System.Windows.Forms.Panel()
-        Me.btnnew = New System.Windows.Forms.Button()
-        Me.btndelete = New System.Windows.Forms.Button()
-        Me.btnchangestatus = New System.Windows.Forms.Button()
-        Me.btnNext = New System.Windows.Forms.Button()
+        Me.btnnew = New Sash.UI.Controls.SashButton()
+        Me.btndelete = New Sash.UI.Controls.SashButton()
+        Me.btnchangestatus = New Sash.UI.Controls.SashButton()
+        Me.btnNext = New Sash.UI.Controls.SashButton()
         Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel2.SuspendLayout()
         Me.pnlbuttons.SuspendLayout()
@@ -171,28 +171,21 @@ Partial Class A3_Orders
         'btnpayment
         '
         Me.btnpayment.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnpayment.BackColor = System.Drawing.Color.White
-        Me.btnpayment.FlatAppearance.BorderColor = System.Drawing.Color.Green
-        Me.btnpayment.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnpayment.ForeColor = System.Drawing.Color.Green
         Me.btnpayment.Location = New System.Drawing.Point(888, 105)
         Me.btnpayment.Name = "btnpayment"
         Me.btnpayment.Size = New System.Drawing.Size(237, 42)
         Me.btnpayment.TabIndex = 11
         Me.btnpayment.Text = "Add Payment"
-        Me.btnpayment.UseVisualStyleBackColor = False
+        Me.btnpayment.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btnedit
         '
-        Me.btnedit.BackColor = System.Drawing.Color.White
-        Me.btnedit.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnedit.ForeColor = System.Drawing.Color.RoyalBlue
         Me.btnedit.Location = New System.Drawing.Point(243, 1)
         Me.btnedit.Name = "btnedit"
         Me.btnedit.Size = New System.Drawing.Size(121, 42)
         Me.btnedit.TabIndex = 12
         Me.btnedit.Text = "✏️  Edit"
-        Me.btnedit.UseVisualStyleBackColor = False
+        Me.btnedit.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'pnlbuttons
         '
@@ -206,57 +199,39 @@ Partial Class A3_Orders
         '
         'btnnew
         '
-        Me.btnnew.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnnew.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnnew.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnnew.ForeColor = System.Drawing.Color.White
         Me.btnnew.Location = New System.Drawing.Point(1, 1)
         Me.btnnew.Name = "btnnew"
         Me.btnnew.Size = New System.Drawing.Size(234, 42)
         Me.btnnew.TabIndex = 0
         Me.btnnew.Text = "➕ New Order"
-        Me.btnnew.UseVisualStyleBackColor = False
         '
         'btndelete
         '
-        Me.btndelete.BackColor = System.Drawing.Color.Firebrick
-        Me.btndelete.FlatAppearance.BorderColor = System.Drawing.Color.DarkRed
-        Me.btndelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btndelete.ForeColor = System.Drawing.Color.White
         Me.btndelete.Location = New System.Drawing.Point(370, 1)
         Me.btndelete.Name = "btndelete"
         Me.btndelete.Size = New System.Drawing.Size(121, 42)
         Me.btndelete.TabIndex = 2
         Me.btndelete.Text = "🗑️  Delete"
-        Me.btndelete.UseVisualStyleBackColor = False
+        Me.btndelete.Variant = Sash.UI.Controls.SashButtonVariant.Destructive
         '
         'btnchangestatus
         '
         Me.btnchangestatus.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnchangestatus.BackColor = System.Drawing.Color.White
-        Me.btnchangestatus.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnchangestatus.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnchangestatus.ForeColor = System.Drawing.Color.RoyalBlue
         Me.btnchangestatus.Location = New System.Drawing.Point(888, 57)
         Me.btnchangestatus.Name = "btnchangestatus"
         Me.btnchangestatus.Size = New System.Drawing.Size(237, 42)
         Me.btnchangestatus.TabIndex = 15
         Me.btnchangestatus.Text = "Change Status"
-        Me.btnchangestatus.UseVisualStyleBackColor = False
+        Me.btnchangestatus.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btnNext
         '
         Me.btnNext.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnNext.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnNext.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnNext.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnNext.ForeColor = System.Drawing.Color.White
-        Me.btnNext.Location = New System.Drawing.Point(1002, 643)
+        Me.btnNext.Location = New System.Drawing.Point(1002, 641)
         Me.btnNext.Name = "btnNext"
         Me.btnNext.Size = New System.Drawing.Size(123, 42)
         Me.btnNext.TabIndex = 16
         Me.btnNext.Text = "Next"
-        Me.btnNext.UseVisualStyleBackColor = False
         '
         'A3_Orders
         '
@@ -294,14 +269,14 @@ Partial Class A3_Orders
     Friend WithEvents paystatus As System.Windows.Forms.ColumnHeader
     Friend WithEvents user As System.Windows.Forms.ColumnHeader
     Friend WithEvents odate As System.Windows.Forms.ColumnHeader
-    Friend WithEvents btnpayment As System.Windows.Forms.Button
-    Friend WithEvents btnedit As System.Windows.Forms.Button
+    Friend WithEvents btnpayment As Sash.UI.Controls.SashButton
+    Friend WithEvents btnedit As Sash.UI.Controls.SashButton
     Friend WithEvents otype As System.Windows.Forms.ColumnHeader
     Friend WithEvents pnlbuttons As System.Windows.Forms.Panel
-    Friend WithEvents btnnew As System.Windows.Forms.Button
-    Friend WithEvents btndelete As System.Windows.Forms.Button
-    Friend WithEvents btnchangestatus As System.Windows.Forms.Button
+    Friend WithEvents btnnew As Sash.UI.Controls.SashButton
+    Friend WithEvents btndelete As Sash.UI.Controls.SashButton
+    Friend WithEvents btnchangestatus As Sash.UI.Controls.SashButton
     Friend WithEvents cid As System.Windows.Forms.ColumnHeader
     Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents btnNext As System.Windows.Forms.Button
+    Friend WithEvents btnNext As Sash.UI.Controls.SashButton
 End Class

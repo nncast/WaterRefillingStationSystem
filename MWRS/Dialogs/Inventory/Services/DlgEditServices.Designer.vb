@@ -23,14 +23,11 @@ Partial Class DlgEditServices
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.btncancel = New System.Windows.Forms.Button()
-        Me.btnupdate = New System.Windows.Forms.Button()
-        Me.cmbstatus = New System.Windows.Forms.ComboBox()
-        Me.txtprice = New System.Windows.Forms.TextBox()
-        Me.txtservicename = New System.Windows.Forms.TextBox()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label1 = New System.Windows.Forms.Label()
+        Me.btncancel = New Sash.UI.Controls.SashButton()
+        Me.btnupdate = New Sash.UI.Controls.SashButton()
+        Me.cmbstatus = New Sash.UI.Controls.SashComboBox()
+        Me.txtprice = New Sash.UI.Controls.SashTextBox()
+        Me.txtservicename = New Sash.UI.Controls.SashTextBox()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -49,92 +46,55 @@ Partial Class DlgEditServices
         Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
         Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 52.0!))
         Me.TableLayoutPanel1.Size = New System.Drawing.Size(219, 52)
-        Me.TableLayoutPanel1.TabIndex = 35
+        Me.TableLayoutPanel1.TabIndex = 3
         '
         'btncancel
         '
         Me.btncancel.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btncancel.BackColor = System.Drawing.Color.Gainsboro
         Me.btncancel.DialogResult = System.Windows.Forms.DialogResult.Cancel
-        Me.btncancel.FlatAppearance.BorderColor = System.Drawing.Color.Gray
-        Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btncancel.Location = New System.Drawing.Point(114, 6)
         Me.btncancel.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btncancel.Name = "btncancel"
         Me.btncancel.Size = New System.Drawing.Size(100, 40)
         Me.btncancel.TabIndex = 6
         Me.btncancel.Text = "Cancel"
-        Me.btncancel.UseVisualStyleBackColor = False
+        Me.btncancel.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btnupdate
         '
         Me.btnupdate.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btnupdate.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnupdate.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnupdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnupdate.ForeColor = System.Drawing.Color.White
         Me.btnupdate.Location = New System.Drawing.Point(5, 6)
         Me.btnupdate.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btnupdate.Name = "btnupdate"
         Me.btnupdate.Size = New System.Drawing.Size(99, 40)
         Me.btnupdate.TabIndex = 5
         Me.btnupdate.Text = "Update"
-        Me.btnupdate.UseVisualStyleBackColor = False
         '
         'cmbstatus
         '
-        Me.cmbstatus.FormattingEnabled = True
         Me.cmbstatus.Items.AddRange(New Object() {"Active", "Inactive"})
-        Me.cmbstatus.Location = New System.Drawing.Point(205, 142)
+        Me.cmbstatus.LabelText = "Status"
+        Me.cmbstatus.Location = New System.Drawing.Point(199, 112)
         Me.cmbstatus.Name = "cmbstatus"
-        Me.cmbstatus.Size = New System.Drawing.Size(158, 31)
-        Me.cmbstatus.TabIndex = 41
+        Me.cmbstatus.Size = New System.Drawing.Size(165, 81)
+        Me.cmbstatus.TabIndex = 2
         '
         'txtprice
         '
-        Me.txtprice.Location = New System.Drawing.Point(24, 141)
-        Me.txtprice.Margin = New System.Windows.Forms.Padding(2)
+        Me.txtprice.LabelText = "Price"
+        Me.txtprice.Location = New System.Drawing.Point(24, 112)
         Me.txtprice.Name = "txtprice"
-        Me.txtprice.Size = New System.Drawing.Size(161, 30)
-        Me.txtprice.TabIndex = 40
+        Me.txtprice.Size = New System.Drawing.Size(165, 81)
+        Me.txtprice.TabIndex = 1
         '
         'txtservicename
         '
-        Me.txtservicename.Location = New System.Drawing.Point(24, 65)
-        Me.txtservicename.Margin = New System.Windows.Forms.Padding(2)
+        Me.txtservicename.LabelText = "Service name"
+        Me.txtservicename.Location = New System.Drawing.Point(24, 26)
+        Me.txtservicename.MaxLength = 100
         Me.txtservicename.Name = "txtservicename"
-        Me.txtservicename.Size = New System.Drawing.Size(340, 30)
-        Me.txtservicename.TabIndex = 38
-        '
-        'Label4
-        '
-        Me.Label4.AutoSize = True
-        Me.Label4.Location = New System.Drawing.Point(201, 116)
-        Me.Label4.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
-        Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(60, 23)
-        Me.Label4.TabIndex = 44
-        Me.Label4.Text = "Status:"
-        '
-        'Label3
-        '
-        Me.Label3.AutoSize = True
-        Me.Label3.Location = New System.Drawing.Point(20, 116)
-        Me.Label3.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(51, 23)
-        Me.Label3.TabIndex = 43
-        Me.Label3.Text = "Price:"
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(20, 39)
-        Me.Label1.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(118, 23)
-        Me.Label1.TabIndex = 42
-        Me.Label1.Text = "Service Name:"
+        Me.txtservicename.Size = New System.Drawing.Size(340, 81)
+        Me.txtservicename.TabIndex = 0
         '
         'DlgEditServices
         '
@@ -145,9 +105,6 @@ Partial Class DlgEditServices
         Me.Controls.Add(Me.cmbstatus)
         Me.Controls.Add(Me.txtprice)
         Me.Controls.Add(Me.txtservicename)
-        Me.Controls.Add(Me.Label4)
-        Me.Controls.Add(Me.Label3)
-        Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.TableLayoutPanel1)
         Me.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
@@ -164,13 +121,10 @@ Partial Class DlgEditServices
 
     End Sub
     Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents btncancel As System.Windows.Forms.Button
-    Friend WithEvents btnupdate As System.Windows.Forms.Button
-    Friend WithEvents cmbstatus As System.Windows.Forms.ComboBox
-    Friend WithEvents txtprice As System.Windows.Forms.TextBox
-    Friend WithEvents txtservicename As System.Windows.Forms.TextBox
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents Label1 As System.Windows.Forms.Label
+    Friend WithEvents btncancel As Sash.UI.Controls.SashButton
+    Friend WithEvents btnupdate As Sash.UI.Controls.SashButton
+    Friend WithEvents cmbstatus As Sash.UI.Controls.SashComboBox
+    Friend WithEvents txtprice As Sash.UI.Controls.SashTextBox
+    Friend WithEvents txtservicename As Sash.UI.Controls.SashTextBox
 
 End Class

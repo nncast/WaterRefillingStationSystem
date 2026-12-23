@@ -27,13 +27,13 @@ Partial Class DlgCategories
         Me.categoryname = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.Label1 = New System.Windows.Forms.Label()
         Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.btnok = New System.Windows.Forms.Button()
-        Me.btncancel = New System.Windows.Forms.Button()
+        Me.btnok = New Sash.UI.Controls.SashButton()
+        Me.btncancel = New Sash.UI.Controls.SashButton()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.TableLayoutPanel2 = New System.Windows.Forms.TableLayoutPanel()
-        Me.btneditcategory = New System.Windows.Forms.Button()
-        Me.btndeletecategory = New System.Windows.Forms.Button()
-        Me.btnaddcategory = New System.Windows.Forms.Button()
+        Me.btneditcategory = New Sash.UI.Controls.SashButton()
+        Me.btndeletecategory = New Sash.UI.Controls.SashButton()
+        Me.btnaddcategory = New Sash.UI.Controls.SashButton()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.Panel1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel1.SuspendLayout()
@@ -93,32 +93,24 @@ Partial Class DlgCategories
         'btnok
         '
         Me.btnok.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btnok.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnok.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnok.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnok.ForeColor = System.Drawing.Color.White
         Me.btnok.Location = New System.Drawing.Point(5, 6)
         Me.btnok.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btnok.Name = "btnok"
         Me.btnok.Size = New System.Drawing.Size(99, 40)
         Me.btnok.TabIndex = 0
         Me.btnok.Text = "OK"
-        Me.btnok.UseVisualStyleBackColor = False
         '
         'btncancel
         '
         Me.btncancel.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btncancel.BackColor = System.Drawing.Color.Gainsboro
         Me.btncancel.DialogResult = System.Windows.Forms.DialogResult.Cancel
-        Me.btncancel.FlatAppearance.BorderColor = System.Drawing.Color.Gray
-        Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btncancel.Location = New System.Drawing.Point(114, 6)
         Me.btncancel.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btncancel.Name = "btncancel"
         Me.btncancel.Size = New System.Drawing.Size(100, 40)
         Me.btncancel.TabIndex = 1
         Me.btncancel.Text = "Cancel"
-        Me.btncancel.UseVisualStyleBackColor = False
+        Me.btncancel.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'Panel1
         '
@@ -153,47 +145,34 @@ Partial Class DlgCategories
         'btneditcategory
         '
         Me.btneditcategory.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btneditcategory.BackColor = System.Drawing.Color.White
-        Me.btneditcategory.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btneditcategory.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btneditcategory.ForeColor = System.Drawing.Color.RoyalBlue
         Me.btneditcategory.Location = New System.Drawing.Point(13, 76)
         Me.btneditcategory.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btneditcategory.Name = "btneditcategory"
         Me.btneditcategory.Size = New System.Drawing.Size(177, 40)
         Me.btneditcategory.TabIndex = 1
         Me.btneditcategory.Text = "✏️  Edit Category"
-        Me.btneditcategory.UseVisualStyleBackColor = False
+        Me.btneditcategory.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btndeletecategory
         '
         Me.btndeletecategory.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btndeletecategory.BackColor = System.Drawing.Color.Firebrick
-        Me.btndeletecategory.FlatAppearance.BorderColor = System.Drawing.Color.Firebrick
-        Me.btndeletecategory.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btndeletecategory.ForeColor = System.Drawing.Color.White
         Me.btndeletecategory.Location = New System.Drawing.Point(13, 139)
         Me.btndeletecategory.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btndeletecategory.Name = "btndeletecategory"
         Me.btndeletecategory.Size = New System.Drawing.Size(177, 42)
         Me.btndeletecategory.TabIndex = 2
         Me.btndeletecategory.Text = "🗑️  Delete Category"
-        Me.btndeletecategory.UseVisualStyleBackColor = False
+        Me.btndeletecategory.Variant = Sash.UI.Controls.SashButtonVariant.Destructive
         '
         'btnaddcategory
         '
         Me.btnaddcategory.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btnaddcategory.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnaddcategory.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnaddcategory.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnaddcategory.ForeColor = System.Drawing.Color.White
         Me.btnaddcategory.Location = New System.Drawing.Point(13, 12)
         Me.btnaddcategory.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btnaddcategory.Name = "btnaddcategory"
         Me.btnaddcategory.Size = New System.Drawing.Size(177, 40)
         Me.btnaddcategory.TabIndex = 0
         Me.btnaddcategory.Text = "➕ Add Category"
-        Me.btnaddcategory.UseVisualStyleBackColor = False
         '
         'DlgCategories
         '
@@ -224,12 +203,12 @@ Partial Class DlgCategories
     Friend WithEvents categoryname As System.Windows.Forms.ColumnHeader
     Friend WithEvents Label1 As System.Windows.Forms.Label
     Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents btnok As System.Windows.Forms.Button
-    Friend WithEvents btncancel As System.Windows.Forms.Button
+    Friend WithEvents btnok As Sash.UI.Controls.SashButton
+    Friend WithEvents btncancel As Sash.UI.Controls.SashButton
     Friend WithEvents Panel1 As System.Windows.Forms.Panel
     Friend WithEvents TableLayoutPanel2 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents btneditcategory As System.Windows.Forms.Button
-    Friend WithEvents btndeletecategory As System.Windows.Forms.Button
-    Friend WithEvents btnaddcategory As System.Windows.Forms.Button
+    Friend WithEvents btneditcategory As Sash.UI.Controls.SashButton
+    Friend WithEvents btndeletecategory As Sash.UI.Controls.SashButton
+    Friend WithEvents btnaddcategory As Sash.UI.Controls.SashButton
 
 End Class

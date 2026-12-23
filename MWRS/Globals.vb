@@ -1,4 +1,6 @@
-﻿Module Globals
+﻿Imports Sash.UI.Controls
+
+Module Globals
     Public UserID As Integer = 0
     Public UserName As String
     Public UserRole As String
@@ -16,6 +18,23 @@
         Else
             SetQuery(sql, P("@u", UserID), P("@m", moduleText), P("@a", actionText), P("@r", recordID))
         End If
+    End Sub
+
+    ' What was typed, as 0000-000-0000 whether or not the dashes were typed, or ""
+    ' when it is not an 11-digit mobile number.
+    Public Function PhoneNumber(typed As String) As String
+        Dim digits As String = typed.Replace("-", "").Replace(" ", "")
+        If Not digits Like "09#########" Then Return ""
+        Return digits.Substring(0, 4) & "-" & digits.Substring(4, 3) & "-" & digits.Substring(7)
+    End Function
+
+    ' Wipes the notes under every box. Some dialogs are kept and shown again, and
+    ' would open with the last visit's notes still on them.
+    Public Sub ClearErrors(parent As Control)
+        For Each child As Control In parent.Controls
+            Dim field As SashField = TryCast(child, SashField)
+            If field IsNot Nothing Then field.ErrorText = "" Else ClearErrors(child)
+        Next
     End Sub
 
     Public Function Truncate(text As String, maxLength As Integer) As String

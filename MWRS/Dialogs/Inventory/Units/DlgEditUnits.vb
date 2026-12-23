@@ -1,9 +1,12 @@
-﻿Public Class DlgEditUnits
+﻿Imports Sash.UI.Controls
+
+Public Class DlgEditUnits
 
     ' Property to hold the ID of the unit being edited
     Public Property UnitID As Integer
 
     Private Sub DlgEditUnits_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        ClearErrors(Me)
         ' Load existing unit data
         If UnitID <= 0 Then Exit Sub
 
@@ -14,26 +17,14 @@
         End If
     End Sub
 
-
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
         Dim unitType As String = txtUnitType.Text.Trim()
 
         ' Validate input
-        If unitType = "" Then
-            MessageBox.Show("Unit type cannot be empty.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            txtUnitType.Focus()
-            Exit Sub
-        End If
-
-        If unitType.Length > 50 Then
-            MessageBox.Show("Unit type can be at most 50 characters.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            txtUnitType.Focus()
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(txtunittype) Then Exit Sub
 
         If CInt(GetValue("SELECT COUNT(*) FROM tblproductunit WHERE unittype = @t AND unitid <> @u", P("@t", unitType), P("@u", UnitID))) > 0 Then
-            MessageBox.Show("Unit type already exists.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            txtUnitType.Focus()
+            txtunittype.Refuse("This unit already exists")
             Exit Sub
         End If
 
@@ -49,6 +40,4 @@
         Me.DialogResult = System.Windows.Forms.DialogResult.Cancel
         Me.Close()
     End Sub
-
-
 End Class

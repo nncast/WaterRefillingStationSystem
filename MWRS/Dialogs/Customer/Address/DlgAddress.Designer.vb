@@ -23,22 +23,22 @@ Partial Class DlgAddress
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.btnsave = New System.Windows.Forms.Button()
-        Me.btncancel = New System.Windows.Forms.Button()
+        Me.btnsave = New Sash.UI.Controls.SashButton()
+        Me.btncancel = New Sash.UI.Controls.SashButton()
         Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.btndeletepurok = New System.Windows.Forms.Button()
-        Me.btneditpurok = New System.Windows.Forms.Button()
-        Me.btnaddpurok = New System.Windows.Forms.Button()
+        Me.btndeletepurok = New Sash.UI.Controls.SashButton()
+        Me.btneditpurok = New Sash.UI.Controls.SashButton()
+        Me.btnaddpurok = New Sash.UI.Controls.SashButton()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.lvpurok = New System.Windows.Forms.ListView()
         Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.Purok = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.btndeletebarangay = New System.Windows.Forms.Button()
-        Me.btneditbarangay = New System.Windows.Forms.Button()
+        Me.btndeletebarangay = New Sash.UI.Controls.SashButton()
+        Me.btneditbarangay = New Sash.UI.Controls.SashButton()
         Me.lvbarangay = New System.Windows.Forms.ListView()
         Me.id = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.categoryname = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.btnaddbarangay = New System.Windows.Forms.Button()
+        Me.btnaddbarangay = New Sash.UI.Controls.SashButton()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.ColumnHeader2 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader3 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
@@ -67,32 +67,24 @@ Partial Class DlgAddress
         'btnsave
         '
         Me.btnsave.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btnsave.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnsave.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnsave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnsave.ForeColor = System.Drawing.Color.White
         Me.btnsave.Location = New System.Drawing.Point(5, 6)
         Me.btnsave.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btnsave.Name = "btnsave"
         Me.btnsave.Size = New System.Drawing.Size(99, 40)
         Me.btnsave.TabIndex = 5
         Me.btnsave.Text = "Save"
-        Me.btnsave.UseVisualStyleBackColor = False
         '
         'btncancel
         '
         Me.btncancel.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btncancel.BackColor = System.Drawing.Color.Gainsboro
         Me.btncancel.DialogResult = System.Windows.Forms.DialogResult.Cancel
-        Me.btncancel.FlatAppearance.BorderColor = System.Drawing.Color.Gray
-        Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btncancel.Location = New System.Drawing.Point(114, 6)
         Me.btncancel.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btncancel.Name = "btncancel"
         Me.btncancel.Size = New System.Drawing.Size(100, 40)
         Me.btncancel.TabIndex = 6
         Me.btncancel.Text = "Cancel"
-        Me.btncancel.UseVisualStyleBackColor = False
+        Me.btncancel.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'Panel1
         '
@@ -116,47 +108,34 @@ Partial Class DlgAddress
         'btndeletepurok
         '
         Me.btndeletepurok.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btndeletepurok.BackColor = System.Drawing.Color.Firebrick
-        Me.btndeletepurok.FlatAppearance.BorderColor = System.Drawing.Color.Firebrick
-        Me.btndeletepurok.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btndeletepurok.ForeColor = System.Drawing.Color.White
         Me.btndeletepurok.Location = New System.Drawing.Point(338, 346)
         Me.btndeletepurok.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btndeletepurok.Name = "btndeletepurok"
         Me.btndeletepurok.Size = New System.Drawing.Size(177, 42)
         Me.btndeletepurok.TabIndex = 7
         Me.btndeletepurok.Text = "🗑️  Delete Purok"
-        Me.btndeletepurok.UseVisualStyleBackColor = False
+        Me.btndeletepurok.Variant = Sash.UI.Controls.SashButtonVariant.Destructive
         '
         'btneditpurok
         '
         Me.btneditpurok.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btneditpurok.BackColor = System.Drawing.Color.White
-        Me.btneditpurok.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btneditpurok.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btneditpurok.ForeColor = System.Drawing.Color.RoyalBlue
         Me.btneditpurok.Location = New System.Drawing.Point(338, 294)
         Me.btneditpurok.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btneditpurok.Name = "btneditpurok"
         Me.btneditpurok.Size = New System.Drawing.Size(177, 40)
         Me.btneditpurok.TabIndex = 6
         Me.btneditpurok.Text = "✏️  Edit Purok"
-        Me.btneditpurok.UseVisualStyleBackColor = False
+        Me.btneditpurok.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btnaddpurok
         '
         Me.btnaddpurok.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btnaddpurok.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnaddpurok.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnaddpurok.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnaddpurok.ForeColor = System.Drawing.Color.White
         Me.btnaddpurok.Location = New System.Drawing.Point(338, 242)
         Me.btnaddpurok.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btnaddpurok.Name = "btnaddpurok"
         Me.btnaddpurok.Size = New System.Drawing.Size(177, 40)
         Me.btnaddpurok.TabIndex = 5
         Me.btnaddpurok.Text = "➕ Add Purok"
-        Me.btnaddpurok.UseVisualStyleBackColor = False
         '
         'Label2
         '
@@ -195,32 +174,24 @@ Partial Class DlgAddress
         'btndeletebarangay
         '
         Me.btndeletebarangay.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btndeletebarangay.BackColor = System.Drawing.Color.Firebrick
-        Me.btndeletebarangay.FlatAppearance.BorderColor = System.Drawing.Color.Firebrick
-        Me.btndeletebarangay.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btndeletebarangay.ForeColor = System.Drawing.Color.White
         Me.btndeletebarangay.Location = New System.Drawing.Point(18, 346)
         Me.btndeletebarangay.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btndeletebarangay.Name = "btndeletebarangay"
         Me.btndeletebarangay.Size = New System.Drawing.Size(177, 42)
         Me.btndeletebarangay.TabIndex = 2
         Me.btndeletebarangay.Text = "🗑️  Delete Brgy"
-        Me.btndeletebarangay.UseVisualStyleBackColor = False
+        Me.btndeletebarangay.Variant = Sash.UI.Controls.SashButtonVariant.Destructive
         '
         'btneditbarangay
         '
         Me.btneditbarangay.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btneditbarangay.BackColor = System.Drawing.Color.White
-        Me.btneditbarangay.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btneditbarangay.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btneditbarangay.ForeColor = System.Drawing.Color.RoyalBlue
         Me.btneditbarangay.Location = New System.Drawing.Point(18, 294)
         Me.btneditbarangay.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btneditbarangay.Name = "btneditbarangay"
         Me.btneditbarangay.Size = New System.Drawing.Size(177, 40)
         Me.btneditbarangay.TabIndex = 1
         Me.btneditbarangay.Text = "✏️  Edit Barangay"
-        Me.btneditbarangay.UseVisualStyleBackColor = False
+        Me.btneditbarangay.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'lvbarangay
         '
@@ -250,17 +221,12 @@ Partial Class DlgAddress
         'btnaddbarangay
         '
         Me.btnaddbarangay.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btnaddbarangay.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnaddbarangay.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnaddbarangay.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnaddbarangay.ForeColor = System.Drawing.Color.White
         Me.btnaddbarangay.Location = New System.Drawing.Point(18, 242)
         Me.btnaddbarangay.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btnaddbarangay.Name = "btnaddbarangay"
         Me.btnaddbarangay.Size = New System.Drawing.Size(177, 40)
         Me.btnaddbarangay.TabIndex = 0
         Me.btnaddbarangay.Text = "➕ Add Barangay"
-        Me.btnaddbarangay.UseVisualStyleBackColor = False
         '
         'Label1
         '
@@ -305,12 +271,12 @@ Partial Class DlgAddress
 
     End Sub
     Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents btnsave As System.Windows.Forms.Button
-    Friend WithEvents btncancel As System.Windows.Forms.Button
+    Friend WithEvents btnsave As Sash.UI.Controls.SashButton
+    Friend WithEvents btncancel As Sash.UI.Controls.SashButton
     Friend WithEvents Panel1 As System.Windows.Forms.Panel
-    Friend WithEvents btneditbarangay As System.Windows.Forms.Button
-    Friend WithEvents btndeletebarangay As System.Windows.Forms.Button
-    Friend WithEvents btnaddbarangay As System.Windows.Forms.Button
+    Friend WithEvents btneditbarangay As Sash.UI.Controls.SashButton
+    Friend WithEvents btndeletebarangay As Sash.UI.Controls.SashButton
+    Friend WithEvents btnaddbarangay As Sash.UI.Controls.SashButton
     Friend WithEvents lvbarangay As System.Windows.Forms.ListView
     Friend WithEvents id As System.Windows.Forms.ColumnHeader
     Friend WithEvents categoryname As System.Windows.Forms.ColumnHeader
@@ -318,9 +284,9 @@ Partial Class DlgAddress
     Friend WithEvents lvpurok As System.Windows.Forms.ListView
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader
     Friend WithEvents Purok As System.Windows.Forms.ColumnHeader
-    Friend WithEvents btndeletepurok As System.Windows.Forms.Button
-    Friend WithEvents btneditpurok As System.Windows.Forms.Button
-    Friend WithEvents btnaddpurok As System.Windows.Forms.Button
+    Friend WithEvents btndeletepurok As Sash.UI.Controls.SashButton
+    Friend WithEvents btneditpurok As Sash.UI.Controls.SashButton
+    Friend WithEvents btnaddpurok As Sash.UI.Controls.SashButton
     Friend WithEvents Label2 As System.Windows.Forms.Label
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader3 As System.Windows.Forms.ColumnHeader

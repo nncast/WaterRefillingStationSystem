@@ -23,13 +23,13 @@ Partial Class DlgServices
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.btnok = New System.Windows.Forms.Button()
-        Me.btncancel = New System.Windows.Forms.Button()
+        Me.btnok = New Sash.UI.Controls.SashButton()
+        Me.btncancel = New Sash.UI.Controls.SashButton()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.TableLayoutPanel2 = New System.Windows.Forms.TableLayoutPanel()
-        Me.btneditservice = New System.Windows.Forms.Button()
-        Me.btndeleteservice = New System.Windows.Forms.Button()
-        Me.btnaddservice = New System.Windows.Forms.Button()
+        Me.btneditservice = New Sash.UI.Controls.SashButton()
+        Me.btndeleteservice = New Sash.UI.Controls.SashButton()
+        Me.btnaddservice = New Sash.UI.Controls.SashButton()
         Me.lvservices = New System.Windows.Forms.ListView()
         Me.id = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.sname = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
@@ -61,32 +61,24 @@ Partial Class DlgServices
         'btnok
         '
         Me.btnok.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btnok.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnok.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnok.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnok.ForeColor = System.Drawing.Color.White
         Me.btnok.Location = New System.Drawing.Point(5, 6)
         Me.btnok.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btnok.Name = "btnok"
         Me.btnok.Size = New System.Drawing.Size(99, 40)
         Me.btnok.TabIndex = 0
         Me.btnok.Text = "OK"
-        Me.btnok.UseVisualStyleBackColor = False
         '
         'btncancel
         '
         Me.btncancel.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btncancel.BackColor = System.Drawing.Color.Gainsboro
         Me.btncancel.DialogResult = System.Windows.Forms.DialogResult.Cancel
-        Me.btncancel.FlatAppearance.BorderColor = System.Drawing.Color.Gray
-        Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btncancel.Location = New System.Drawing.Point(114, 6)
         Me.btncancel.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btncancel.Name = "btncancel"
         Me.btncancel.Size = New System.Drawing.Size(100, 40)
         Me.btncancel.TabIndex = 1
         Me.btncancel.Text = "Cancel"
-        Me.btncancel.UseVisualStyleBackColor = False
+        Me.btncancel.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'Panel1
         '
@@ -121,47 +113,34 @@ Partial Class DlgServices
         'btneditservice
         '
         Me.btneditservice.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btneditservice.BackColor = System.Drawing.Color.White
-        Me.btneditservice.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btneditservice.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btneditservice.ForeColor = System.Drawing.Color.RoyalBlue
         Me.btneditservice.Location = New System.Drawing.Point(13, 76)
         Me.btneditservice.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btneditservice.Name = "btneditservice"
         Me.btneditservice.Size = New System.Drawing.Size(177, 40)
         Me.btneditservice.TabIndex = 1
         Me.btneditservice.Text = "✏️  Edit Service"
-        Me.btneditservice.UseVisualStyleBackColor = False
+        Me.btneditservice.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btndeleteservice
         '
         Me.btndeleteservice.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btndeleteservice.BackColor = System.Drawing.Color.Firebrick
-        Me.btndeleteservice.FlatAppearance.BorderColor = System.Drawing.Color.Firebrick
-        Me.btndeleteservice.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btndeleteservice.ForeColor = System.Drawing.Color.White
         Me.btndeleteservice.Location = New System.Drawing.Point(13, 139)
         Me.btndeleteservice.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btndeleteservice.Name = "btndeleteservice"
         Me.btndeleteservice.Size = New System.Drawing.Size(177, 42)
         Me.btndeleteservice.TabIndex = 2
         Me.btndeleteservice.Text = "🗑️  Delete Service"
-        Me.btndeleteservice.UseVisualStyleBackColor = False
+        Me.btndeleteservice.Variant = Sash.UI.Controls.SashButtonVariant.Destructive
         '
         'btnaddservice
         '
         Me.btnaddservice.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btnaddservice.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnaddservice.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnaddservice.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnaddservice.ForeColor = System.Drawing.Color.White
         Me.btnaddservice.Location = New System.Drawing.Point(13, 12)
         Me.btnaddservice.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btnaddservice.Name = "btnaddservice"
         Me.btnaddservice.Size = New System.Drawing.Size(177, 40)
         Me.btnaddservice.TabIndex = 0
         Me.btnaddservice.Text = "➕ Add Service"
-        Me.btnaddservice.UseVisualStyleBackColor = False
         '
         'lvservices
         '
@@ -234,13 +213,13 @@ Partial Class DlgServices
 
     End Sub
     Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents btnok As System.Windows.Forms.Button
-    Friend WithEvents btncancel As System.Windows.Forms.Button
+    Friend WithEvents btnok As Sash.UI.Controls.SashButton
+    Friend WithEvents btncancel As Sash.UI.Controls.SashButton
     Friend WithEvents Panel1 As System.Windows.Forms.Panel
     Friend WithEvents TableLayoutPanel2 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents btneditservice As System.Windows.Forms.Button
-    Friend WithEvents btndeleteservice As System.Windows.Forms.Button
-    Friend WithEvents btnaddservice As System.Windows.Forms.Button
+    Friend WithEvents btneditservice As Sash.UI.Controls.SashButton
+    Friend WithEvents btndeleteservice As Sash.UI.Controls.SashButton
+    Friend WithEvents btnaddservice As Sash.UI.Controls.SashButton
     Friend WithEvents lvservices As System.Windows.Forms.ListView
     Friend WithEvents id As System.Windows.Forms.ColumnHeader
     Friend WithEvents sname As System.Windows.Forms.ColumnHeader

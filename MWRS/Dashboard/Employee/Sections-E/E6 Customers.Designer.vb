@@ -36,7 +36,7 @@ Partial Class E6_Customer
         Me.ShapeContainer1 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape1 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.pnlbuttons = New System.Windows.Forms.Panel()
-        Me.btnedit = New System.Windows.Forms.Button()
+        Me.btnedit = New Sash.UI.Controls.SashButton()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel2.SuspendLayout()
@@ -159,15 +159,12 @@ Partial Class E6_Customer
         '
         'btnedit
         '
-        Me.btnedit.BackColor = System.Drawing.Color.White
-        Me.btnedit.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnedit.ForeColor = System.Drawing.Color.RoyalBlue
         Me.btnedit.Location = New System.Drawing.Point(1, 1)
         Me.btnedit.Name = "btnedit"
         Me.btnedit.Size = New System.Drawing.Size(161, 42)
         Me.btnedit.TabIndex = 1
         Me.btnedit.Text = "✏️  Edit"
-        Me.btnedit.UseVisualStyleBackColor = False
+        Me.btnedit.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'Label1
         '
@@ -205,7 +202,7 @@ Partial Class E6_Customer
     Friend WithEvents ShapeContainer1 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape1 As Microsoft.VisualBasic.PowerPacks.RectangleShape
     Friend WithEvents pnlbuttons As System.Windows.Forms.Panel
-    Friend WithEvents btnedit As System.Windows.Forms.Button
+    Friend WithEvents btnedit As Sash.UI.Controls.SashButton
     Friend WithEvents lvcustomers As System.Windows.Forms.ListView
     Friend WithEvents id As System.Windows.Forms.ColumnHeader
     Friend WithEvents fname As System.Windows.Forms.ColumnHeader

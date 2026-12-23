@@ -1,10 +1,13 @@
-﻿Public Class DlgEditDelivery
+﻿Imports Sash.UI.Controls
+
+Public Class DlgEditDelivery
     Public Property DeliveryID As Integer
     Public Property DeliveryPerson As String
     Public Property DeliveryDate As Date
     Public Property DeliveryStatus As String
 
     Private Sub DlgEditDelivery_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        ClearErrors(Me)
         ' Populate delivery status options (derived from order statuses)
         cmbStatus.Items.Clear()
         cmbStatus.Items.AddRange(New String() {
@@ -13,7 +16,6 @@
             "Cancelled"
         })
 
-        cmbStatus.DropDownStyle = ComboBoxStyle.DropDownList
         cmbStatus.SelectedIndex = cmbStatus.Items.IndexOf(DeliveryStatus)
 
         lblDeliveryID.Text = DeliveryID.ToString()
@@ -24,7 +26,6 @@
 
         LoadAssignedOrders(DeliveryID)
     End Sub
-
 
     Private Sub LoadDeliveryPersons()
         Try
@@ -61,7 +62,6 @@
         End If
     End Sub
 
-
     Private Sub btnRemoveOrder_Click(sender As Object, e As EventArgs) Handles btnRemoveOrder.Click
         If lvAssignedOrders.SelectedItems.Count = 0 Then
             MsgBox("Select an order to remove.", MsgBoxStyle.Exclamation)
@@ -84,7 +84,6 @@
             End Try
         End If
     End Sub
-
 
     Private Sub LoadAssignedOrders(ByVal deliveryID As Integer)
         Try
@@ -117,10 +116,7 @@
     Private Sub btnupdate_Click(sender As Object, e As EventArgs) Handles btnupdate.Click
         Try
             ' --- Validate delivery person ---
-            If cmbDeliveryPerson.SelectedIndex = -1 OrElse cmbDeliveryPerson.SelectedValue Is Nothing Then
-                MsgBox("Please select a delivery person.", MsgBoxStyle.Exclamation)
-                Exit Sub
-            End If
+            If Not SashField.AllFilled(cmbDeliveryPerson) Then Exit Sub
 
             ' --- Check if any orders are assigned ---
             If lvAssignedOrders.Items.Count = 0 Then
@@ -134,15 +130,12 @@
                 Exit Sub
             End If
 
-            ' --- Validate status ---
-            If cmbStatus.SelectedIndex = -1 Then
-                MsgBox("Please select a delivery status.", MsgBoxStyle.Exclamation)
-                Exit Sub
-            End If
+            ' --- Validate date and status ---
+            If Not SashField.AllFilled(dtpDeliveryDate, cmbStatus) Then Exit Sub
 
             ' Delivered completes the orders that are still on the road; Cancelled
             ' sends them back to Ready To Deliver and removes them from this delivery.
-            Dim deleted As Boolean = UpdateDelivery(DeliveryID, CInt(cmbDeliveryPerson.SelectedValue), dtpDeliveryDate.Value, cmbStatus.Text)
+            Dim deleted As Boolean = UpdateDelivery(DeliveryID, CInt(cmbDeliveryPerson.SelectedValue), dtpDeliveryDate.Value.Value, cmbStatus.Text)
 
             If deleted Then
                 MsgBox("Delivery cancelled. Its orders are back in 'Ready To Deliver' and the empty delivery was removed.", MsgBoxStyle.Information)
@@ -157,12 +150,10 @@
         End Try
     End Sub
 
-
     Private Sub btncancel_Click(sender As Object, e As EventArgs) Handles btncancel.Click
         Me.DialogResult = System.Windows.Forms.DialogResult.Cancel
         Me.Close()
     End Sub
-
 
     ' Window resizing. Holds the window to the size this layout was drawn
     ' for, and keeps the drawn panels in step with the anchored ones.

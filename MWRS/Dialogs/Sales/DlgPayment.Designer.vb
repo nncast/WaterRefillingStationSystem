@@ -23,14 +23,13 @@ Partial Class DlgPayment
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.btnsave = New System.Windows.Forms.Button()
-        Me.btncancel = New System.Windows.Forms.Button()
-        Me.txtpaymentamount = New System.Windows.Forms.TextBox()
+        Me.btnsave = New Sash.UI.Controls.SashButton()
+        Me.btncancel = New Sash.UI.Controls.SashButton()
+        Me.txtpaymentamount = New Sash.UI.Controls.SashTextBox()
         Me.lblcustomername = New System.Windows.Forms.Label()
         Me.lblorderid = New System.Windows.Forms.Label()
         Me.lbldate = New System.Windows.Forms.Label()
         Me.picmwrs = New System.Windows.Forms.PictureBox()
-        Me.Label1 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label4 = New System.Windows.Forms.Label()
@@ -60,44 +59,37 @@ Partial Class DlgPayment
         Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
         Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 52.0!))
         Me.TableLayoutPanel1.Size = New System.Drawing.Size(219, 52)
-        Me.TableLayoutPanel1.TabIndex = 7
+        Me.TableLayoutPanel1.TabIndex = 1
         '
         'btnsave
         '
         Me.btnsave.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btnsave.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnsave.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnsave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnsave.ForeColor = System.Drawing.Color.White
         Me.btnsave.Location = New System.Drawing.Point(5, 6)
         Me.btnsave.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btnsave.Name = "btnsave"
         Me.btnsave.Size = New System.Drawing.Size(99, 40)
         Me.btnsave.TabIndex = 5
         Me.btnsave.Text = "Save"
-        Me.btnsave.UseVisualStyleBackColor = False
         '
         'btncancel
         '
         Me.btncancel.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btncancel.BackColor = System.Drawing.Color.Gainsboro
         Me.btncancel.DialogResult = System.Windows.Forms.DialogResult.Cancel
-        Me.btncancel.FlatAppearance.BorderColor = System.Drawing.Color.Gray
-        Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btncancel.Location = New System.Drawing.Point(114, 6)
         Me.btncancel.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btncancel.Name = "btncancel"
         Me.btncancel.Size = New System.Drawing.Size(100, 40)
         Me.btncancel.TabIndex = 6
         Me.btncancel.Text = "Cancel"
-        Me.btncancel.UseVisualStyleBackColor = False
+        Me.btncancel.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'txtpaymentamount
         '
-        Me.txtpaymentamount.Location = New System.Drawing.Point(16, 226)
+        Me.txtpaymentamount.LabelText = "Payment"
+        Me.txtpaymentamount.Location = New System.Drawing.Point(16, 152)
         Me.txtpaymentamount.Name = "txtpaymentamount"
-        Me.txtpaymentamount.Size = New System.Drawing.Size(347, 30)
-        Me.txtpaymentamount.TabIndex = 8
+        Me.txtpaymentamount.Size = New System.Drawing.Size(347, 81)
+        Me.txtpaymentamount.TabIndex = 0
         '
         'lblcustomername
         '
@@ -141,15 +133,6 @@ Partial Class DlgPayment
         Me.picmwrs.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom
         Me.picmwrs.TabIndex = 15
         Me.picmwrs.TabStop = False
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(12, 200)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(80, 23)
-        Me.Label1.TabIndex = 16
-        Me.Label1.Text = "Payment:"
         '
         'Label2
         '
@@ -267,7 +250,6 @@ Partial Class DlgPayment
         Me.Controls.Add(Me.Label4)
         Me.Controls.Add(Me.Label3)
         Me.Controls.Add(Me.Label2)
-        Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.picmwrs)
         Me.Controls.Add(Me.lbldate)
         Me.Controls.Add(Me.lblorderid)
@@ -290,14 +272,13 @@ Partial Class DlgPayment
 
     End Sub
     Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents btnsave As System.Windows.Forms.Button
-    Friend WithEvents btncancel As System.Windows.Forms.Button
-    Friend WithEvents txtpaymentamount As System.Windows.Forms.TextBox
+    Friend WithEvents btnsave As Sash.UI.Controls.SashButton
+    Friend WithEvents btncancel As Sash.UI.Controls.SashButton
+    Friend WithEvents txtpaymentamount As Sash.UI.Controls.SashTextBox
     Friend WithEvents lblcustomername As System.Windows.Forms.Label
     Friend WithEvents lblorderid As System.Windows.Forms.Label
     Friend WithEvents lbldate As System.Windows.Forms.Label
     Friend WithEvents picmwrs As System.Windows.Forms.PictureBox
-    Friend WithEvents Label1 As System.Windows.Forms.Label
     Friend WithEvents Label2 As System.Windows.Forms.Label
     Friend WithEvents Label3 As System.Windows.Forms.Label
     Friend WithEvents Label4 As System.Windows.Forms.Label

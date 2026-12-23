@@ -1,4 +1,6 @@
-﻿Public Class DlgPayment
+﻿Imports Sash.UI.Controls
+
+Public Class DlgPayment
     Public Property OrderID As Integer
     Public Property CustomerName As String
     Public Property OrderDate As Date
@@ -27,27 +29,23 @@
         txtpaymentamount.Text = remaining.ToString("F2")
     End Sub
 
-
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
         Dim paymentAmount As Decimal
 
         ' --- 1. Validate user input ---
         If Not Decimal.TryParse(txtpaymentamount.Text, paymentAmount) Then
-            MsgBox("Please enter a valid numeric payment amount.", MsgBoxStyle.Exclamation, "Invalid Input")
-            txtpaymentamount.Focus()
+            txtpaymentamount.Refuse("Enter an amount, such as 150.00")
             Exit Sub
         End If
 
         If paymentAmount <= 0 Then
-            MsgBox("Payment amount must be greater than zero.", MsgBoxStyle.Exclamation, "Invalid Payment")
-            txtpaymentamount.Focus()
+            txtpaymentamount.Refuse("Must be more than 0")
             Exit Sub
         End If
 
         If paymentAmount > remaining Then
-            MsgBox("Payment amount cannot exceed the remaining balance of this order (" & remaining.ToString("F2") & ").", MsgBoxStyle.Exclamation, "Invalid Payment")
             txtpaymentamount.Text = remaining.ToString("F2")
-            txtpaymentamount.Focus()
+            txtpaymentamount.Refuse("Only " & remaining.ToString("F2") & " is left to pay")
             Exit Sub
         End If
 
@@ -66,12 +64,10 @@
         End Try
     End Sub
 
-
     Private Sub btncancel_Click(sender As Object, e As EventArgs) Handles btncancel.Click
         Me.DialogResult = DialogResult.Cancel
         Me.Close()
     End Sub
-
 
     ' --- Prevent user from entering more than this order still owes ---
     Private Sub txtpaymentamount_TextChanged(sender As Object, e As EventArgs) Handles txtpaymentamount.TextChanged
@@ -79,9 +75,8 @@
         If Decimal.TryParse(txtpaymentamount.Text, value) Then
             If value > remaining Then
                 txtpaymentamount.Text = remaining.ToString("F2")
-                txtpaymentamount.SelectionStart = txtpaymentamount.Text.Length
+                txtpaymentamount.InnerTextBox.SelectionStart = txtpaymentamount.Text.Length
             End If
         End If
     End Sub
-
 End Class

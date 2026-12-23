@@ -230,7 +230,7 @@ Partial Class AdminDashboard
         Me.lbldate.ForeColor = System.Drawing.Color.MidnightBlue
         Me.lbldate.Location = New System.Drawing.Point(342, 71)
         Me.lbldate.Name = "lbldate"
-        Me.lbldate.Size = New System.Drawing.Size(195, 26)
+        Me.lbldate.Size = New System.Drawing.Size(300, 26)
         Me.lbldate.TabIndex = 8
         Me.lbldate.Text = "dddd mm dd yyy"
         Me.lbldate.TextAlign = System.Drawing.ContentAlignment.MiddleLeft

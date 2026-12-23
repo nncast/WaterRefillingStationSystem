@@ -1,6 +1,10 @@
-﻿Public Class DlgAddUser
+﻿Imports Sash.UI.Controls
+
+Public Class DlgAddUser
 
     Private Sub DlgAddUser_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        ClearErrors(Me)
+        txtpassword.HintText = "At least " & MinPasswordLength & " characters"
         LoadComboboxes()
         Clear()
     End Sub
@@ -12,30 +16,16 @@
         Dim password As String = txtpassword.Text.Trim()
 
         ' Basic validation
-        If fname = "" OrElse lname = "" OrElse username = "" OrElse password = "" Then
-            MsgBox("Please fill in all required fields.", MsgBoxStyle.Exclamation)
-            Exit Sub
-        End If
-
-        If fname.Length > 50 OrElse lname.Length > 50 OrElse username.Length > 50 Then
-            MsgBox("Names and username can be at most 50 characters.", MsgBoxStyle.Exclamation)
-            Exit Sub
-        End If
-
-        If cmbrole.SelectedIndex = -1 OrElse cmbstatus.SelectedIndex = -1 Then
-            MsgBox("Please select a role and a status.", MsgBoxStyle.Exclamation)
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(txtfname, txtlname, txtusername, txtpassword, cmbrole, cmbstatus) Then Exit Sub
 
         If password.Length < MinPasswordLength Then
-            MsgBox("Password must be at least " & MinPasswordLength & " characters.", MsgBoxStyle.Exclamation)
-            txtpassword.Focus()
+            txtpassword.Refuse("Use at least " & MinPasswordLength & " characters")
             Exit Sub
         End If
 
         ' Check if username already exists
         If CInt(GetValue("SELECT COUNT(*) FROM tblusers WHERE username = @u", P("@u", username))) > 0 Then
-            MsgBox("Username already exists. Choose a different one.", MsgBoxStyle.Exclamation)
+            txtusername.Refuse("This username is taken")
             Exit Sub
         End If
 
@@ -64,23 +54,20 @@
         ' Populate role options
         cmbrole.Items.Clear()
         cmbrole.Items.AddRange(New String() {"Admin", "Employee"})
-        cmbrole.DropDownStyle = ComboBoxStyle.DropDownList
 
         ' Populate status options
         cmbstatus.Items.Clear()
         cmbstatus.Items.AddRange(New String() {"Active", "Inactive"})
-        cmbstatus.DropDownStyle = ComboBoxStyle.DropDownList
     End Sub
 
     Private Sub Clear()
-        txtfname.Clear()
-        txtlname.Clear()
-        txtpassword.Clear()
-        txtusername.Clear()
+        txtfname.Text = ""
+        txtlname.Text = ""
+        txtpassword.Text = ""
+        txtusername.Text = ""
 
         ' New accounts start as active employees; Admin has to be chosen on purpose.
         cmbrole.SelectedItem = "Employee"
         cmbstatus.SelectedItem = "Active"
     End Sub
-
 End Class

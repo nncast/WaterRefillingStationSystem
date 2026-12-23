@@ -23,12 +23,10 @@ Partial Class DlgEditDelivery
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.btncancel = New System.Windows.Forms.Button()
-        Me.btnupdate = New System.Windows.Forms.Button()
-        Me.cmbDeliveryPerson = New System.Windows.Forms.ComboBox()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.dtpDeliveryDate = New System.Windows.Forms.DateTimePicker()
+        Me.btncancel = New Sash.UI.Controls.SashButton()
+        Me.btnupdate = New Sash.UI.Controls.SashButton()
+        Me.cmbDeliveryPerson = New Sash.UI.Controls.SashComboBox()
+        Me.dtpDeliveryDate = New Sash.UI.Controls.SashDateBox()
         Me.lvAssignedOrders = New System.Windows.Forms.ListView()
         Me.id = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.cust = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
@@ -36,12 +34,11 @@ Partial Class DlgEditDelivery
         Me.stat = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.lblDeliveryID = New System.Windows.Forms.Label()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.cmbStatus = New System.Windows.Forms.ComboBox()
+        Me.cmbStatus = New Sash.UI.Controls.SashComboBox()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.TableLayoutPanel2 = New System.Windows.Forms.TableLayoutPanel()
-        Me.btnRemoveOrder = New System.Windows.Forms.Button()
-        Me.btnAddOrder = New System.Windows.Forms.Button()
+        Me.btnRemoveOrder = New Sash.UI.Controls.SashButton()
+        Me.btnAddOrder = New Sash.UI.Controls.SashButton()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.Panel1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel1.SuspendLayout()
@@ -56,79 +53,53 @@ Partial Class DlgEditDelivery
         Me.TableLayoutPanel1.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
         Me.TableLayoutPanel1.Controls.Add(Me.btncancel, 1, 0)
         Me.TableLayoutPanel1.Controls.Add(Me.btnupdate, 0, 0)
-        Me.TableLayoutPanel1.Location = New System.Drawing.Point(488, 340)
+        Me.TableLayoutPanel1.Location = New System.Drawing.Point(488, 410)
         Me.TableLayoutPanel1.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.TableLayoutPanel1.Name = "TableLayoutPanel1"
         Me.TableLayoutPanel1.RowCount = 1
         Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
         Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 52.0!))
         Me.TableLayoutPanel1.Size = New System.Drawing.Size(219, 52)
-        Me.TableLayoutPanel1.TabIndex = 35
+        Me.TableLayoutPanel1.TabIndex = 3
         '
         'btncancel
         '
         Me.btncancel.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btncancel.BackColor = System.Drawing.Color.Gainsboro
         Me.btncancel.DialogResult = System.Windows.Forms.DialogResult.Cancel
-        Me.btncancel.FlatAppearance.BorderColor = System.Drawing.Color.Gray
-        Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btncancel.Location = New System.Drawing.Point(114, 6)
         Me.btncancel.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btncancel.Name = "btncancel"
         Me.btncancel.Size = New System.Drawing.Size(100, 40)
         Me.btncancel.TabIndex = 6
         Me.btncancel.Text = "Cancel"
-        Me.btncancel.UseVisualStyleBackColor = False
+        Me.btncancel.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btnupdate
         '
         Me.btnupdate.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btnupdate.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnupdate.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnupdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnupdate.ForeColor = System.Drawing.Color.White
         Me.btnupdate.Location = New System.Drawing.Point(5, 6)
         Me.btnupdate.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btnupdate.Name = "btnupdate"
         Me.btnupdate.Size = New System.Drawing.Size(99, 40)
         Me.btnupdate.TabIndex = 5
         Me.btnupdate.Text = "Update"
-        Me.btnupdate.UseVisualStyleBackColor = False
         '
         'cmbDeliveryPerson
         '
-        Me.cmbDeliveryPerson.FormattingEnabled = True
-        Me.cmbDeliveryPerson.Location = New System.Drawing.Point(148, 13)
+        Me.cmbDeliveryPerson.LabelText = "Delivery person"
+        Me.cmbDeliveryPerson.Location = New System.Drawing.Point(12, 6)
         Me.cmbDeliveryPerson.Name = "cmbDeliveryPerson"
-        Me.cmbDeliveryPerson.Size = New System.Drawing.Size(200, 31)
-        Me.cmbDeliveryPerson.TabIndex = 36
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(12, 16)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(130, 23)
-        Me.Label1.TabIndex = 37
-        Me.Label1.Text = "Delivery Person:"
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.Location = New System.Drawing.Point(12, 51)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(50, 23)
-        Me.Label2.TabIndex = 38
-        Me.Label2.Text = "Date:"
+        Me.cmbDeliveryPerson.Size = New System.Drawing.Size(336, 81)
+        Me.cmbDeliveryPerson.TabIndex = 0
         '
         'dtpDeliveryDate
         '
-        Me.dtpDeliveryDate.CustomFormat = "yyyy-MM-dd"
-        Me.dtpDeliveryDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom
-        Me.dtpDeliveryDate.Location = New System.Drawing.Point(148, 50)
+        Me.dtpDeliveryDate.Format = "yyyy-MM-dd"
+        Me.dtpDeliveryDate.LabelText = "Delivery date"
+        Me.dtpDeliveryDate.Location = New System.Drawing.Point(12, 92)
         Me.dtpDeliveryDate.Name = "dtpDeliveryDate"
-        Me.dtpDeliveryDate.Size = New System.Drawing.Size(200, 30)
-        Me.dtpDeliveryDate.TabIndex = 39
+        Me.dtpDeliveryDate.Size = New System.Drawing.Size(336, 81)
+        Me.dtpDeliveryDate.TabIndex = 1
         '
         'lvAssignedOrders
         '
@@ -138,7 +109,7 @@ Partial Class DlgEditDelivery
         Me.lvAssignedOrders.GridLines = True
         Me.lvAssignedOrders.Location = New System.Drawing.Point(372, 44)
         Me.lvAssignedOrders.Name = "lvAssignedOrders"
-        Me.lvAssignedOrders.Size = New System.Drawing.Size(302, 252)
+        Me.lvAssignedOrders.Size = New System.Drawing.Size(302, 322)
         Me.lvAssignedOrders.Sorting = System.Windows.Forms.SortOrder.Ascending
         Me.lvAssignedOrders.TabIndex = 40
         Me.lvAssignedOrders.UseCompatibleStateImageBehavior = False
@@ -167,18 +138,15 @@ Partial Class DlgEditDelivery
         '
         Me.Panel1.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
         Me.Panel1.Controls.Add(Me.lblDeliveryID)
-        Me.Panel1.Controls.Add(Me.Label4)
         Me.Panel1.Controls.Add(Me.cmbStatus)
         Me.Panel1.Controls.Add(Me.Label3)
         Me.Panel1.Controls.Add(Me.TableLayoutPanel2)
-        Me.Panel1.Controls.Add(Me.Label1)
         Me.Panel1.Controls.Add(Me.lvAssignedOrders)
         Me.Panel1.Controls.Add(Me.cmbDeliveryPerson)
         Me.Panel1.Controls.Add(Me.dtpDeliveryDate)
-        Me.Panel1.Controls.Add(Me.Label2)
         Me.Panel1.Location = New System.Drawing.Point(12, 12)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(695, 319)
+        Me.Panel1.Size = New System.Drawing.Size(695, 389)
         Me.Panel1.TabIndex = 41
         '
         'lblDeliveryID
@@ -194,22 +162,13 @@ Partial Class DlgEditDelivery
         Me.lblDeliveryID.Text = "ID"
         Me.lblDeliveryID.Visible = False
         '
-        'Label4
-        '
-        Me.Label4.AutoSize = True
-        Me.Label4.Location = New System.Drawing.Point(12, 88)
-        Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(60, 23)
-        Me.Label4.TabIndex = 44
-        Me.Label4.Text = "Status:"
-        '
         'cmbStatus
         '
-        Me.cmbStatus.FormattingEnabled = True
-        Me.cmbStatus.Location = New System.Drawing.Point(148, 85)
+        Me.cmbStatus.LabelText = "Status"
+        Me.cmbStatus.Location = New System.Drawing.Point(12, 178)
         Me.cmbStatus.Name = "cmbStatus"
-        Me.cmbStatus.Size = New System.Drawing.Size(200, 31)
-        Me.cmbStatus.TabIndex = 43
+        Me.cmbStatus.Size = New System.Drawing.Size(336, 81)
+        Me.cmbStatus.TabIndex = 2
         '
         'Label3
         '
@@ -230,7 +189,7 @@ Partial Class DlgEditDelivery
         Me.TableLayoutPanel2.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
         Me.TableLayoutPanel2.Controls.Add(Me.btnRemoveOrder, 0, 1)
         Me.TableLayoutPanel2.Controls.Add(Me.btnAddOrder, 0, 0)
-        Me.TableLayoutPanel2.Location = New System.Drawing.Point(162, 148)
+        Me.TableLayoutPanel2.Location = New System.Drawing.Point(162, 270)
         Me.TableLayoutPanel2.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.TableLayoutPanel2.Name = "TableLayoutPanel2"
         Me.TableLayoutPanel2.RowCount = 2
@@ -243,32 +202,23 @@ Partial Class DlgEditDelivery
         'btnRemoveOrder
         '
         Me.btnRemoveOrder.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btnRemoveOrder.BackColor = System.Drawing.Color.Firebrick
-        Me.btnRemoveOrder.FlatAppearance.BorderColor = System.Drawing.Color.Firebrick
-        Me.btnRemoveOrder.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnRemoveOrder.ForeColor = System.Drawing.Color.White
         Me.btnRemoveOrder.Location = New System.Drawing.Point(5, 61)
         Me.btnRemoveOrder.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btnRemoveOrder.Name = "btnRemoveOrder"
         Me.btnRemoveOrder.Size = New System.Drawing.Size(176, 42)
         Me.btnRemoveOrder.TabIndex = 2
         Me.btnRemoveOrder.Text = "🗑️  Remove Order"
-        Me.btnRemoveOrder.UseVisualStyleBackColor = False
+        Me.btnRemoveOrder.Variant = Sash.UI.Controls.SashButtonVariant.Destructive
         '
         'btnAddOrder
         '
         Me.btnAddOrder.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btnAddOrder.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnAddOrder.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnAddOrder.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnAddOrder.ForeColor = System.Drawing.Color.White
         Me.btnAddOrder.Location = New System.Drawing.Point(5, 7)
         Me.btnAddOrder.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btnAddOrder.Name = "btnAddOrder"
         Me.btnAddOrder.Size = New System.Drawing.Size(176, 40)
         Me.btnAddOrder.TabIndex = 0
         Me.btnAddOrder.Text = "➕ Add Order"
-        Me.btnAddOrder.UseVisualStyleBackColor = False
         '
         'DlgEditDelivery
         '
@@ -277,7 +227,7 @@ Partial Class DlgEditDelivery
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.CancelButton = Me.btncancel
-        Me.ClientSize = New System.Drawing.Size(721, 407)
+        Me.ClientSize = New System.Drawing.Size(721, 477)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.TableLayoutPanel1)
         Me.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -297,23 +247,20 @@ Partial Class DlgEditDelivery
 
     End Sub
     Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents btncancel As System.Windows.Forms.Button
-    Friend WithEvents btnupdate As System.Windows.Forms.Button
-    Friend WithEvents cmbDeliveryPerson As System.Windows.Forms.ComboBox
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents dtpDeliveryDate As System.Windows.Forms.DateTimePicker
+    Friend WithEvents btncancel As Sash.UI.Controls.SashButton
+    Friend WithEvents btnupdate As Sash.UI.Controls.SashButton
+    Friend WithEvents cmbDeliveryPerson As Sash.UI.Controls.SashComboBox
+    Friend WithEvents dtpDeliveryDate As Sash.UI.Controls.SashDateBox
     Friend WithEvents lvAssignedOrders As System.Windows.Forms.ListView
     Friend WithEvents Panel1 As System.Windows.Forms.Panel
     Friend WithEvents TableLayoutPanel2 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents btnRemoveOrder As System.Windows.Forms.Button
-    Friend WithEvents btnAddOrder As System.Windows.Forms.Button
+    Friend WithEvents btnRemoveOrder As Sash.UI.Controls.SashButton
+    Friend WithEvents btnAddOrder As Sash.UI.Controls.SashButton
     Friend WithEvents id As System.Windows.Forms.ColumnHeader
     Friend WithEvents cust As System.Windows.Forms.ColumnHeader
     Friend WithEvents total As System.Windows.Forms.ColumnHeader
     Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents cmbStatus As System.Windows.Forms.ComboBox
-    Friend WithEvents Label4 As System.Windows.Forms.Label
+    Friend WithEvents cmbStatus As Sash.UI.Controls.SashComboBox
     Friend WithEvents stat As System.Windows.Forms.ColumnHeader
     Friend WithEvents lblDeliveryID As System.Windows.Forms.Label
 

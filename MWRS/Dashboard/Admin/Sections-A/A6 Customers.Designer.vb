@@ -22,10 +22,10 @@ Partial Class A6_Customer
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.btnedit = New System.Windows.Forms.Button()
+        Me.btnedit = New Sash.UI.Controls.SashButton()
         Me.pnlbuttons = New System.Windows.Forms.Panel()
-        Me.btnnew = New System.Windows.Forms.Button()
-        Me.btndelete = New System.Windows.Forms.Button()
+        Me.btnnew = New Sash.UI.Controls.SashButton()
+        Me.btndelete = New Sash.UI.Controls.SashButton()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.cmbpurok = New System.Windows.Forms.ComboBox()
         Me.cmbbarangay = New System.Windows.Forms.ComboBox()
@@ -41,8 +41,8 @@ Partial Class A6_Customer
         Me.balance = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ShapeContainer1 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape1 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
-        Me.btnadjustbalance = New System.Windows.Forms.Button()
-        Me.btnAddress = New System.Windows.Forms.Button()
+        Me.btnadjustbalance = New Sash.UI.Controls.SashButton()
+        Me.btnAddress = New Sash.UI.Controls.SashButton()
         Me.pnlbuttons.SuspendLayout()
         Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel2.SuspendLayout()
@@ -50,15 +50,12 @@ Partial Class A6_Customer
         '
         'btnedit
         '
-        Me.btnedit.BackColor = System.Drawing.Color.White
-        Me.btnedit.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnedit.ForeColor = System.Drawing.Color.RoyalBlue
         Me.btnedit.Location = New System.Drawing.Point(242, 1)
         Me.btnedit.Name = "btnedit"
         Me.btnedit.Size = New System.Drawing.Size(121, 42)
         Me.btnedit.TabIndex = 1
         Me.btnedit.Text = "✏️  Edit"
-        Me.btnedit.UseVisualStyleBackColor = False
+        Me.btnedit.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'pnlbuttons
         '
@@ -72,29 +69,20 @@ Partial Class A6_Customer
         '
         'btnnew
         '
-        Me.btnnew.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnnew.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnnew.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnnew.ForeColor = System.Drawing.Color.White
         Me.btnnew.Location = New System.Drawing.Point(1, 1)
         Me.btnnew.Name = "btnnew"
         Me.btnnew.Size = New System.Drawing.Size(234, 42)
         Me.btnnew.TabIndex = 0
         Me.btnnew.Text = "➕ New Customer"
-        Me.btnnew.UseVisualStyleBackColor = False
         '
         'btndelete
         '
-        Me.btndelete.BackColor = System.Drawing.Color.Firebrick
-        Me.btndelete.FlatAppearance.BorderColor = System.Drawing.Color.DarkRed
-        Me.btndelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btndelete.ForeColor = System.Drawing.Color.White
         Me.btndelete.Location = New System.Drawing.Point(370, 1)
         Me.btndelete.Name = "btndelete"
         Me.btndelete.Size = New System.Drawing.Size(121, 42)
         Me.btndelete.TabIndex = 2
         Me.btndelete.Text = "🗑️  Delete"
-        Me.btndelete.UseVisualStyleBackColor = False
+        Me.btndelete.Variant = Sash.UI.Controls.SashButtonVariant.Destructive
         '
         'Panel2
         '
@@ -221,28 +209,22 @@ Partial Class A6_Customer
         'btnadjustbalance
         '
         Me.btnadjustbalance.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnadjustbalance.BackColor = System.Drawing.Color.White
-        Me.btnadjustbalance.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnadjustbalance.ForeColor = System.Drawing.Color.RoyalBlue
         Me.btnadjustbalance.Location = New System.Drawing.Point(907, 107)
         Me.btnadjustbalance.Name = "btnadjustbalance"
         Me.btnadjustbalance.Size = New System.Drawing.Size(218, 42)
         Me.btnadjustbalance.TabIndex = 1
         Me.btnadjustbalance.Text = "💲  Adjust Balance"
-        Me.btnadjustbalance.UseVisualStyleBackColor = False
+        Me.btnadjustbalance.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btnAddress
         '
         Me.btnAddress.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnAddress.BackColor = System.Drawing.Color.White
-        Me.btnAddress.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnAddress.ForeColor = System.Drawing.Color.RoyalBlue
         Me.btnAddress.Location = New System.Drawing.Point(907, 59)
         Me.btnAddress.Name = "btnAddress"
         Me.btnAddress.Size = New System.Drawing.Size(218, 42)
         Me.btnAddress.TabIndex = 3
         Me.btnAddress.Text = "  Address"
-        Me.btnAddress.UseVisualStyleBackColor = False
+        Me.btnAddress.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'A6_Customer
         '
@@ -266,7 +248,7 @@ Partial Class A6_Customer
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents btnedit As System.Windows.Forms.Button
+    Friend WithEvents btnedit As Sash.UI.Controls.SashButton
     Friend WithEvents pnlbuttons As System.Windows.Forms.Panel
     Friend WithEvents Panel2 As System.Windows.Forms.Panel
     Friend WithEvents ShapeContainer1 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
@@ -281,10 +263,10 @@ Partial Class A6_Customer
     Friend WithEvents balance As System.Windows.Forms.ColumnHeader
     Friend WithEvents Label5 As System.Windows.Forms.Label
     Friend WithEvents txtsearch As System.Windows.Forms.TextBox
-    Friend WithEvents btnnew As System.Windows.Forms.Button
-    Friend WithEvents btndelete As System.Windows.Forms.Button
-    Friend WithEvents btnadjustbalance As System.Windows.Forms.Button
+    Friend WithEvents btnnew As Sash.UI.Controls.SashButton
+    Friend WithEvents btndelete As Sash.UI.Controls.SashButton
+    Friend WithEvents btnadjustbalance As Sash.UI.Controls.SashButton
     Friend WithEvents cmbpurok As System.Windows.Forms.ComboBox
     Friend WithEvents cmbbarangay As System.Windows.Forms.ComboBox
-    Friend WithEvents btnAddress As System.Windows.Forms.Button
+    Friend WithEvents btnAddress As Sash.UI.Controls.SashButton
 End Class

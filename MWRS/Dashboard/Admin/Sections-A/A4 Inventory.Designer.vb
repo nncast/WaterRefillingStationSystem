@@ -37,13 +37,13 @@ Partial Class A4_Inventory
         Me.ShapeContainer1 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape1 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.pnlbuttons = New System.Windows.Forms.Panel()
-        Me.btnnew = New System.Windows.Forms.Button()
-        Me.btnedit = New System.Windows.Forms.Button()
-        Me.btndelete = New System.Windows.Forms.Button()
-        Me.btncategories = New System.Windows.Forms.Button()
-        Me.btntransaction = New System.Windows.Forms.Button()
-        Me.btnunits = New System.Windows.Forms.Button()
-        Me.btnservices = New System.Windows.Forms.Button()
+        Me.btnnew = New Sash.UI.Controls.SashButton()
+        Me.btnedit = New Sash.UI.Controls.SashButton()
+        Me.btndelete = New Sash.UI.Controls.SashButton()
+        Me.btncategories = New Sash.UI.Controls.SashButton()
+        Me.btntransaction = New Sash.UI.Controls.SashButton()
+        Me.btnunits = New Sash.UI.Controls.SashButton()
+        Me.btnservices = New Sash.UI.Controls.SashButton()
         Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel2.SuspendLayout()
         Me.pnlbuttons.SuspendLayout()
@@ -170,97 +170,69 @@ Partial Class A4_Inventory
         '
         'btnnew
         '
-        Me.btnnew.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnnew.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnnew.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnnew.ForeColor = System.Drawing.Color.White
         Me.btnnew.Location = New System.Drawing.Point(1, 1)
         Me.btnnew.Name = "btnnew"
         Me.btnnew.Size = New System.Drawing.Size(234, 42)
         Me.btnnew.TabIndex = 0
         Me.btnnew.Text = "➕ New Product"
-        Me.btnnew.UseVisualStyleBackColor = False
         '
         'btnedit
         '
-        Me.btnedit.BackColor = System.Drawing.Color.White
-        Me.btnedit.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnedit.ForeColor = System.Drawing.Color.RoyalBlue
         Me.btnedit.Location = New System.Drawing.Point(242, 1)
         Me.btnedit.Name = "btnedit"
         Me.btnedit.Size = New System.Drawing.Size(121, 42)
         Me.btnedit.TabIndex = 1
         Me.btnedit.Text = "✏️  Edit"
-        Me.btnedit.UseVisualStyleBackColor = False
+        Me.btnedit.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btndelete
         '
-        Me.btndelete.BackColor = System.Drawing.Color.Firebrick
-        Me.btndelete.FlatAppearance.BorderColor = System.Drawing.Color.DarkRed
-        Me.btndelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btndelete.ForeColor = System.Drawing.Color.White
         Me.btndelete.Location = New System.Drawing.Point(370, 1)
         Me.btndelete.Name = "btndelete"
         Me.btndelete.Size = New System.Drawing.Size(121, 42)
         Me.btndelete.TabIndex = 2
         Me.btndelete.Text = "🗑️  Delete"
-        Me.btndelete.UseVisualStyleBackColor = False
+        Me.btndelete.Variant = Sash.UI.Controls.SashButtonVariant.Destructive
         '
         'btncategories
         '
         Me.btncategories.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btncategories.BackColor = System.Drawing.Color.White
-        Me.btncategories.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btncategories.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btncategories.ForeColor = System.Drawing.Color.RoyalBlue
         Me.btncategories.Location = New System.Drawing.Point(645, 57)
         Me.btncategories.Name = "btncategories"
         Me.btncategories.Size = New System.Drawing.Size(237, 42)
         Me.btncategories.TabIndex = 2
         Me.btncategories.Text = "Categories"
-        Me.btncategories.UseVisualStyleBackColor = False
+        Me.btncategories.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btntransaction
         '
         Me.btntransaction.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btntransaction.BackColor = System.Drawing.Color.White
-        Me.btntransaction.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btntransaction.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btntransaction.ForeColor = System.Drawing.Color.RoyalBlue
         Me.btntransaction.Location = New System.Drawing.Point(888, 105)
         Me.btntransaction.Name = "btntransaction"
         Me.btntransaction.Size = New System.Drawing.Size(237, 42)
         Me.btntransaction.TabIndex = 3
         Me.btntransaction.Text = "Transactions"
-        Me.btntransaction.UseVisualStyleBackColor = False
+        Me.btntransaction.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btnunits
         '
         Me.btnunits.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnunits.BackColor = System.Drawing.Color.White
-        Me.btnunits.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnunits.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnunits.ForeColor = System.Drawing.Color.RoyalBlue
         Me.btnunits.Location = New System.Drawing.Point(645, 105)
         Me.btnunits.Name = "btnunits"
         Me.btnunits.Size = New System.Drawing.Size(237, 42)
         Me.btnunits.TabIndex = 4
         Me.btnunits.Text = "Units"
-        Me.btnunits.UseVisualStyleBackColor = False
+        Me.btnunits.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btnservices
         '
         Me.btnservices.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnservices.BackColor = System.Drawing.Color.White
-        Me.btnservices.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnservices.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnservices.ForeColor = System.Drawing.Color.RoyalBlue
         Me.btnservices.Location = New System.Drawing.Point(888, 57)
         Me.btnservices.Name = "btnservices"
         Me.btnservices.Size = New System.Drawing.Size(237, 42)
         Me.btnservices.TabIndex = 5
         Me.btnservices.Text = "Services"
-        Me.btnservices.UseVisualStyleBackColor = False
+        Me.btnservices.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'A4_Inventory
         '
@@ -298,14 +270,14 @@ Partial Class A4_Inventory
     Friend WithEvents ShapeContainer1 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape1 As Microsoft.VisualBasic.PowerPacks.RectangleShape
     Friend WithEvents pnlbuttons As System.Windows.Forms.Panel
-    Friend WithEvents btnnew As System.Windows.Forms.Button
-    Friend WithEvents btnedit As System.Windows.Forms.Button
-    Friend WithEvents btndelete As System.Windows.Forms.Button
-    Friend WithEvents btncategories As System.Windows.Forms.Button
-    Friend WithEvents btntransaction As System.Windows.Forms.Button
+    Friend WithEvents btnnew As Sash.UI.Controls.SashButton
+    Friend WithEvents btnedit As Sash.UI.Controls.SashButton
+    Friend WithEvents btndelete As Sash.UI.Controls.SashButton
+    Friend WithEvents btncategories As Sash.UI.Controls.SashButton
+    Friend WithEvents btntransaction As Sash.UI.Controls.SashButton
     Friend WithEvents reorderlevel As System.Windows.Forms.ColumnHeader
     Friend WithEvents status As System.Windows.Forms.ColumnHeader
-    Friend WithEvents btnunits As System.Windows.Forms.Button
-    Friend WithEvents btnservices As System.Windows.Forms.Button
+    Friend WithEvents btnunits As Sash.UI.Controls.SashButton
+    Friend WithEvents btnservices As Sash.UI.Controls.SashButton
     Friend WithEvents Label1 As System.Windows.Forms.Label
 End Class

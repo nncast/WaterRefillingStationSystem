@@ -1,4 +1,6 @@
-﻿Public Class Login
+﻿Imports Sash.UI.Controls
+
+Public Class Login
     Private Sub Login_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         AppIcon.Hook()
         Connect()
@@ -8,18 +10,15 @@
         Dim username As String = txtusername.Text.Trim()
         Dim password As String = txtpassword.Text.Trim()
 
-        If username = Nothing Or password = Nothing Then
-            MsgBox("Fields cannot be empty. Please enter your credentials.", MsgBoxStyle.Critical, "Login Failed")
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(txtusername, txtpassword) Then Exit Sub
 
         ' Look the account up by username only; the password is checked against
         ' its stored hash (accounts from before hashing still hold plain text).
         GetQuery("SELECT userid, password, role, status FROM tblusers WHERE username = @u", "tblusers", P("@u", username))
 
         If ds.Tables("tblusers").Rows.Count = 0 OrElse Not VerifyPassword(password, ds.Tables("tblusers").Rows(0)("password").ToString()) Then
-            MsgBox("Incorrect username or password.", MsgBoxStyle.Critical, "Login Failed")
             clearfields()
+            txtusername.Refuse("Incorrect username or password")
             Exit Sub
         End If
 
@@ -77,22 +76,9 @@
     End Sub
 
     ' --- Clear login fields ---
-    ' The password box goes back to hidden, so it isn't readable after a logout.
     Public Sub clearfields()
-        txtusername.Clear()
-        txtpassword.Clear()
-        txtpassword.UseSystemPasswordChar = True
-        piceyeshow.Visible = True
-    End Sub
-
-    ' --- Eye icon toggle ---
-    Private Sub piceyeshow_Click(sender As Object, e As EventArgs) Handles piceyeshow.Click
-        txtpassword.UseSystemPasswordChar = False
-        piceyeshow.Visible = False
-    End Sub
-
-    Private Sub piceyehide_Click(sender As Object, e As EventArgs) Handles piceyehide.Click
-        txtpassword.UseSystemPasswordChar = True
-        piceyeshow.Visible = True
+        txtusername.Text = ""
+        txtpassword.Text = ""
+        ClearErrors(Me)
     End Sub
 End Class

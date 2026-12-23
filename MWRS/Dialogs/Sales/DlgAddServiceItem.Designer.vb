@@ -23,18 +23,16 @@ Partial Class DlgAddServiceItem
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.btnsave = New System.Windows.Forms.Button()
-        Me.btncancel = New System.Windows.Forms.Button()
+        Me.btnsave = New Sash.UI.Controls.SashButton()
+        Me.btncancel = New Sash.UI.Controls.SashButton()
         Me.lblPrice = New System.Windows.Forms.Label()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.lblServiceName = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
-        Me.nudqty = New System.Windows.Forms.NumericUpDown()
-        Me.Label1 = New System.Windows.Forms.Label()
+        Me.nudqty = New Sash.UI.Controls.SashNumberBox()
         Me.lblTotal = New System.Windows.Forms.Label()
         Me.Label5 = New System.Windows.Forms.Label()
         Me.TableLayoutPanel1.SuspendLayout()
-        CType(Me.nudqty, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'TableLayoutPanel1
@@ -52,37 +50,29 @@ Partial Class DlgAddServiceItem
         Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
         Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 52.0!))
         Me.TableLayoutPanel1.Size = New System.Drawing.Size(219, 52)
-        Me.TableLayoutPanel1.TabIndex = 15
+        Me.TableLayoutPanel1.TabIndex = 1
         '
         'btnsave
         '
         Me.btnsave.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btnsave.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnsave.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnsave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnsave.ForeColor = System.Drawing.Color.White
         Me.btnsave.Location = New System.Drawing.Point(5, 6)
         Me.btnsave.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btnsave.Name = "btnsave"
         Me.btnsave.Size = New System.Drawing.Size(99, 40)
         Me.btnsave.TabIndex = 5
         Me.btnsave.Text = "Save"
-        Me.btnsave.UseVisualStyleBackColor = False
         '
         'btncancel
         '
         Me.btncancel.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btncancel.BackColor = System.Drawing.Color.Gainsboro
         Me.btncancel.DialogResult = System.Windows.Forms.DialogResult.Cancel
-        Me.btncancel.FlatAppearance.BorderColor = System.Drawing.Color.Gray
-        Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btncancel.Location = New System.Drawing.Point(114, 6)
         Me.btncancel.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btncancel.Name = "btncancel"
         Me.btncancel.Size = New System.Drawing.Size(100, 40)
         Me.btncancel.TabIndex = 6
         Me.btncancel.Text = "Cancel"
-        Me.btncancel.UseVisualStyleBackColor = False
+        Me.btncancel.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'lblPrice
         '
@@ -124,21 +114,13 @@ Partial Class DlgAddServiceItem
         '
         'nudqty
         '
-        Me.nudqty.Location = New System.Drawing.Point(27, 146)
+        Me.nudqty.LabelText = "Quantity"
+        Me.nudqty.Location = New System.Drawing.Point(23, 84)
         Me.nudqty.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         Me.nudqty.Name = "nudqty"
-        Me.nudqty.Size = New System.Drawing.Size(302, 30)
-        Me.nudqty.TabIndex = 17
+        Me.nudqty.Size = New System.Drawing.Size(306, 81)
+        Me.nudqty.TabIndex = 0
         Me.nudqty.Value = New Decimal(New Integer() {1, 0, 0, 0})
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(23, 120)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(80, 23)
-        Me.Label1.TabIndex = 16
-        Me.Label1.Text = "Quantity:"
         '
         'lblTotal
         '
@@ -173,7 +155,6 @@ Partial Class DlgAddServiceItem
         Me.Controls.Add(Me.lblServiceName)
         Me.Controls.Add(Me.Label2)
         Me.Controls.Add(Me.nudqty)
-        Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.TableLayoutPanel1)
         Me.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
@@ -185,20 +166,18 @@ Partial Class DlgAddServiceItem
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent
         Me.Text = "DlgAddServiceItem"
         Me.TableLayoutPanel1.ResumeLayout(False)
-        CType(Me.nudqty, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
     End Sub
     Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents btnsave As System.Windows.Forms.Button
-    Friend WithEvents btncancel As System.Windows.Forms.Button
+    Friend WithEvents btnsave As Sash.UI.Controls.SashButton
+    Friend WithEvents btncancel As Sash.UI.Controls.SashButton
     Friend WithEvents lblPrice As System.Windows.Forms.Label
     Friend WithEvents Label3 As System.Windows.Forms.Label
     Friend WithEvents lblServiceName As System.Windows.Forms.Label
     Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents nudqty As System.Windows.Forms.NumericUpDown
-    Friend WithEvents Label1 As System.Windows.Forms.Label
+    Friend WithEvents nudqty As Sash.UI.Controls.SashNumberBox
     Friend WithEvents lblTotal As System.Windows.Forms.Label
     Friend WithEvents Label5 As System.Windows.Forms.Label
 

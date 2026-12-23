@@ -1,7 +1,10 @@
-﻿Public Class DlgEditServices
+﻿Imports Sash.UI.Controls
+
+Public Class DlgEditServices
     Public ServiceID As Integer
 
     Private Sub DlgEditServices_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        ClearErrors(Me)
         LoadServiceDetails()
     End Sub
 
@@ -25,30 +28,16 @@
             Dim name As String = txtservicename.Text.Trim()
             Dim price As Decimal
 
-            If name = "" Or txtprice.Text.Trim() = "" Then
-                MsgBox("Please fill out all fields.", MsgBoxStyle.Exclamation)
-                Exit Sub
-            End If
-
-            If name.Length > 100 Then
-                MsgBox("Service name can be at most 100 characters.", MsgBoxStyle.Exclamation)
-                Exit Sub
-            End If
+            If Not SashField.AllFilled(txtservicename, txtprice, cmbstatus) Then Exit Sub
 
             If Not Decimal.TryParse(txtprice.Text.Trim(), price) OrElse price < 0 Then
-                MsgBox("Enter a valid numeric price.", MsgBoxStyle.Exclamation)
-                txtprice.Focus()
+                txtprice.Refuse("Enter a valid price")
                 Exit Sub
             End If
 
             Dim status As String = cmbstatus.Text.Trim()
-            If status <> "Active" AndAlso status <> "Inactive" Then
-                MsgBox("Select a status (Active or Inactive).", MsgBoxStyle.Exclamation)
-                Exit Sub
-            End If
-
             If CInt(GetValue("SELECT COUNT(*) FROM tblservices WHERE name = @n AND serviceid <> @s", P("@n", name), P("@s", ServiceID))) > 0 Then
-                MsgBox("Another service already has this name.", MsgBoxStyle.Exclamation)
+                txtservicename.Refuse("Another service already has this name")
                 Exit Sub
             End If
 

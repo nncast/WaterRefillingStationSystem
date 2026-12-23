@@ -1,10 +1,13 @@
-﻿Public Class DlgEditProduct
+﻿Imports Sash.UI.Controls
+
+Public Class DlgEditProduct
     Dim dtCategories As New DataTable()
     Dim dtUnits As New DataTable()
     Dim dtStatus As New DataTable()
     Public Property SelectedProductID As Integer
 
     Private Sub DlgEditProduct_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        ClearErrors(Me)
         LoadCategories()
         LoadUnits()
         LoadStatus()
@@ -22,7 +25,6 @@
         cmbunit.DisplayMember = "unittype"
         cmbunit.ValueMember = "unitid"
         cmbunit.SelectedIndex = -1
-        cmbunit.DropDownStyle = ComboBoxStyle.DropDownList
     End Sub
 
     ' ---------------- LOAD CATEGORIES ----------------
@@ -82,34 +84,17 @@
     ' ---------------- UPDATE PRODUCT ----------------
     Private Sub btnupdate_Click(sender As Object, e As EventArgs) Handles btnupdate.Click
         Dim name As String = txtproductname.Text.Trim()
-        If name = "" Then
-            MsgBox("Product name is required.", MsgBoxStyle.Exclamation)
-            txtproductname.Focus()
-            Exit Sub
-        End If
-
-        If name.Length > 100 Then
-            MsgBox("Product name can be at most 100 characters.", MsgBoxStyle.Exclamation)
-            txtproductname.Focus()
-            Exit Sub
-        End If
-
-        If cmbcategory.SelectedIndex = -1 OrElse cmbunit.SelectedIndex = -1 OrElse cmbstatus.SelectedIndex = -1 Then
-            MsgBox("Please select a category, unit and status.", MsgBoxStyle.Exclamation)
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(txtproductname, cmbcategory, txtprice, cmbunit, cmbstatus) Then Exit Sub
 
         ' Val() read "1,200.00" as 1; TryParse reads the whole amount or rejects it.
         Dim price As Decimal
         If Not Decimal.TryParse(txtprice.Text.Trim(), price) OrElse price < 0 Then
-            MsgBox("Enter a valid price.", MsgBoxStyle.Exclamation)
-            txtprice.Focus()
+            txtprice.Refuse("Enter a valid price")
             Exit Sub
         End If
 
         If CInt(GetValue("SELECT COUNT(*) FROM tblproducts WHERE name = @n AND productid <> @p", P("@n", name), P("@p", SelectedProductID))) > 0 Then
-            MsgBox("Another product already has this name.", MsgBoxStyle.Exclamation)
-            txtproductname.Focus()
+            txtproductname.Refuse("Another product already has this name")
             Exit Sub
         End If
 

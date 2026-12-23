@@ -1,4 +1,5 @@
-﻿Imports System.Windows.Forms
+﻿Imports Sash.UI.Controls
+Imports System.Windows.Forms
 
 Public Class DlgAddServiceItem
     ' === Properties passed from parent form ===
@@ -21,7 +22,7 @@ Public Class DlgAddServiceItem
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
         ' Validation
         If nudqty.Value <= 0 Then
-            MessageBox.Show("Quantity must be at least 1.", "Invalid Quantity", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            nudqty.Refuse("Must be at least 1")
             Exit Sub
         End If
 

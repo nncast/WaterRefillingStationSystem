@@ -1,8 +1,11 @@
-﻿Public Class DlgAdjustCustomerBalance
+﻿Imports Sash.UI.Controls
+
+Public Class DlgAdjustCustomerBalance
     Public Property SelectedCustID As Integer  ' passed from parent form
     Private currentBalance As Decimal
 
     Private Sub DlgAdjustCustomerBalance_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        ClearErrors(Me)
         Try
             LoadCustomerInfo()
         Catch ex As Exception
@@ -46,8 +49,7 @@
             Dim newBalance As Decimal
 
             If Not Decimal.TryParse(txtcustbalance.Text, newBalance) Then
-                MsgBox("Please enter a valid balance amount.", MsgBoxStyle.Exclamation)
-                txtcustbalance.Focus()
+                txtcustbalance.Refuse("Enter an amount, such as 150.00")
                 Exit Sub
             End If
 

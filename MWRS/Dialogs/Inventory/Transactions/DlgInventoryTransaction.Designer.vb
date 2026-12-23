@@ -31,9 +31,9 @@ Partial Class DlgInventoryTransaction
         Me.qty = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.transdate = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.remark = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.btnedittransaction = New System.Windows.Forms.Button()
-        Me.btndeletetransaction = New System.Windows.Forms.Button()
-        Me.btnaddtransaction = New System.Windows.Forms.Button()
+        Me.btnedittransaction = New Sash.UI.Controls.SashButton()
+        Me.btndeletetransaction = New Sash.UI.Controls.SashButton()
+        Me.btnaddtransaction = New Sash.UI.Controls.SashButton()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.txtsearch = New System.Windows.Forms.TextBox()
@@ -106,47 +106,34 @@ Partial Class DlgInventoryTransaction
         'btnedittransaction
         '
         Me.btnedittransaction.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btnedittransaction.BackColor = System.Drawing.Color.White
-        Me.btnedittransaction.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnedittransaction.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnedittransaction.ForeColor = System.Drawing.Color.RoyalBlue
         Me.btnedittransaction.Location = New System.Drawing.Point(715, 39)
         Me.btnedittransaction.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btnedittransaction.Name = "btnedittransaction"
         Me.btnedittransaction.Size = New System.Drawing.Size(128, 40)
         Me.btnedittransaction.TabIndex = 1
         Me.btnedittransaction.Text = "✏️  Edit"
-        Me.btnedittransaction.UseVisualStyleBackColor = False
+        Me.btnedittransaction.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btndeletetransaction
         '
         Me.btndeletetransaction.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btndeletetransaction.BackColor = System.Drawing.Color.Firebrick
-        Me.btndeletetransaction.FlatAppearance.BorderColor = System.Drawing.Color.Firebrick
-        Me.btndeletetransaction.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btndeletetransaction.ForeColor = System.Drawing.Color.White
         Me.btndeletetransaction.Location = New System.Drawing.Point(853, 38)
         Me.btndeletetransaction.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btndeletetransaction.Name = "btndeletetransaction"
         Me.btndeletetransaction.Size = New System.Drawing.Size(128, 42)
         Me.btndeletetransaction.TabIndex = 2
         Me.btndeletetransaction.Text = "🗑️  Delete"
-        Me.btndeletetransaction.UseVisualStyleBackColor = False
+        Me.btndeletetransaction.Variant = Sash.UI.Controls.SashButtonVariant.Destructive
         '
         'btnaddtransaction
         '
         Me.btnaddtransaction.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.btnaddtransaction.BackColor = System.Drawing.Color.RoyalBlue
-        Me.btnaddtransaction.FlatAppearance.BorderColor = System.Drawing.Color.RoyalBlue
-        Me.btnaddtransaction.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnaddtransaction.ForeColor = System.Drawing.Color.White
         Me.btnaddtransaction.Location = New System.Drawing.Point(528, 38)
         Me.btnaddtransaction.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.btnaddtransaction.Name = "btnaddtransaction"
         Me.btnaddtransaction.Size = New System.Drawing.Size(177, 40)
         Me.btnaddtransaction.TabIndex = 0
         Me.btnaddtransaction.Text = "➕ Add Transaction"
-        Me.btnaddtransaction.UseVisualStyleBackColor = False
         '
         'Panel1
         '
@@ -236,9 +223,9 @@ Partial Class DlgInventoryTransaction
     Friend WithEvents qty As System.Windows.Forms.ColumnHeader
     Friend WithEvents transdate As System.Windows.Forms.ColumnHeader
     Friend WithEvents remark As System.Windows.Forms.ColumnHeader
-    Friend WithEvents btnedittransaction As System.Windows.Forms.Button
-    Friend WithEvents btndeletetransaction As System.Windows.Forms.Button
-    Friend WithEvents btnaddtransaction As System.Windows.Forms.Button
+    Friend WithEvents btnedittransaction As Sash.UI.Controls.SashButton
+    Friend WithEvents btndeletetransaction As Sash.UI.Controls.SashButton
+    Friend WithEvents btnaddtransaction As Sash.UI.Controls.SashButton
     Friend WithEvents Panel1 As System.Windows.Forms.Panel
     Friend WithEvents ShapeContainer1 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape1 As Microsoft.VisualBasic.PowerPacks.RectangleShape
