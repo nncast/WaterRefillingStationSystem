@@ -25,12 +25,12 @@ The system centralizes **sales, inventory, customer debts, and delivery records*
 > **Current version: v0.3.4** — a maintenance release: the copyright notice now reads 2026. See [Releases](https://github.com/nncast/vb.net-water-refilling-station/releases) for what changed in each version.
 
 <p align="center">
-  <img width="400" alt="image" src="https://github.com/user-attachments/assets/3bd57d10-0d6a-400b-9f2b-f991b359c5dc" />
-  <img width="400" alt="image" src="https://github.com/user-attachments/assets/5d31da9c-a5a5-4845-8c63-d7d6f433cb78" />
-  <img width="400" alt="image" src="https://github.com/user-attachments/assets/635aa071-56cf-4884-8003-b7635a8b77be" />
-  <img width="400" alt="image" src="https://github.com/user-attachments/assets/367026e6-dbf2-40cd-bf8e-44ddbd099c12" />
-  <img width="400" alt="image" src="https://github.com/user-attachments/assets/82ff853a-4d94-4322-a1fa-6191cf00defd" />
-  <img width="400" alt="image" src="https://github.com/user-attachments/assets/5f7bcab5-87f9-489c-a744-d6d931368bab" />
+  <img src="assets/screenshots/login.png" width="400" alt="The login window"/>
+  <img src="assets/screenshots/dashboard.png" width="400" alt="Admin dashboard with the monthly sales chart"/>
+  <img src="assets/screenshots/sales.png" width="400" alt="New sale"/>
+  <img src="assets/screenshots/inventory.png" width="400" alt="Inventory with low stock marked"/>
+  <img src="assets/screenshots/customers.png" width="400" alt="Customer records"/>
+  <img src="assets/screenshots/dialog-product.png" width="400" alt="The new product dialog"/>
 </p>
 
 ## Features
@@ -58,13 +58,14 @@ The system centralizes **sales, inventory, customer debts, and delivery records*
 - Customer debt tracking with paid and pending status
 - Separate address fields (Barangay and Purok) for accurate delivery records
 - Role-based access for admin and employees
+- A mistake is explained right under the field it is in, and what you typed stays
 
 ## Development environment
 
 | Category | Details |
 | --- | --- |
 | Language | Visual Basic .NET |
-| UI | Windows Forms |
+| UI | Windows Forms, with [Sash.UI](https://github.com/nncast/sash/tree/main/ui) fields and buttons |
 | Framework | .NET Framework 4.8.1 |
 | Database | MariaDB / MySQL (XAMPP or WAMP) — database `dbmwrs` |
 | Driver | MySql.Data (MySQL Connector/NET) |
@@ -79,6 +80,7 @@ The system centralizes **sales, inventory, customer debts, and delivery records*
 | XAMPP or WAMP (for MySQL) | [XAMPP](https://www.apachefriends.org/index.html) · [WAMP](https://www.wampserver.com/en/) |
 | MySQL client (SQLYog, phpMyAdmin, or MySQL Workbench) | [SQLYog](https://github.com/webyog/sqlyog-community/wiki/Downloads) |
 | MySQL .NET Connector (`MySql.Data.dll`) | Included in `lib/` (from [Connector/NET](https://dev.mysql.com/downloads/connector/net/)) |
+| Sash.UI (`Sash.UI.dll`) | Included in `lib/` (from [Sash](https://github.com/nncast/sash/releases)) |
 | SAP Crystal Reports (only for the Report screen) | [SAP downloads](https://origin.softwaredownloads.sap.com/public/site/index.html) — runtime 32-bit to run, developer version for Visual Studio to build |
 
 ## Setup and run instructions
