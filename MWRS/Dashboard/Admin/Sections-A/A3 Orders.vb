@@ -89,12 +89,6 @@
             Exit Sub
         End If
 
-        ' Get order date from ListView
-        Dim orderDate As Date
-        If Not Date.TryParse(selectedOrder.SubItems(9).Text, orderDate) Then
-            orderDate = Now ' fallback if parsing fails
-        End If
-
         ' Switch to Sales panel
         labelclickedA(AdminDashboard.lblsales)
         AdminDashboard.switchPanel(A2_Sales)
@@ -112,9 +106,6 @@
 
         ' Load existing order details
         A2_Sales.LoadExistingOrder(orderId)
-
-        ' Pass the order date to DateTimePicker
-        A2_Sales.dtpdate.Value = orderDate
     End Sub
 
 

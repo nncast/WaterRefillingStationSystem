@@ -55,14 +55,17 @@ Module OrderLogic
 
     ' ------------------------------------------------------------------ orders
 
-    ' Saves a new order with its sale. Returns {orderId, saleId}.
-    Public Function CreateOrder(custId As Integer, orderType As String, lines As List(Of CartLine)) As Integer()
+    ' Saves a new order with its sale. Returns {orderId, saleId}. The order and its
+    ' sale are dated the given day at the current time; stock and any credit used
+    ' move now, so those keep the real date.
+    Public Function CreateOrder(custId As Integer, orderType As String, orderDay As Date, lines As List(Of CartLine)) As Integer()
         Dim total As Decimal = CartTotal(lines)
+        Dim orderDate As Date = orderDay.Date.Add(Date.Now.TimeOfDay)
 
         BeginTransaction()
         Try
-            Execute("INSERT INTO tblorders (custid, userid, ordertype, status) VALUES (@c, @u, @t, 'Pending')",
-                    P("@c", custId), P("@u", UserID), P("@t", orderType))
+            Execute("INSERT INTO tblorders (custid, userid, orderdate, ordertype, status) VALUES (@c, @u, @d, @t, 'Pending')",
+                    P("@c", custId), P("@u", UserID), P("@d", orderDate), P("@t", orderType))
             Dim orderId As Integer = GetLastInsertedID()
 
             For Each line As CartLine In lines
@@ -72,11 +75,11 @@ Module OrderLogic
                 TakeStock(kv.Key, kv.Value, "Order #" & orderId)
             Next
 
-            Execute("INSERT INTO tblsales (orderid, custid, userid, totalamount, paymentstatus) VALUES (@o, @c, @u, @t, 'Unpaid')",
-                    P("@o", orderId), P("@c", custId), P("@u", UserID), P("@t", total))
+            Execute("INSERT INTO tblsales (orderid, custid, userid, saledate, totalamount, paymentstatus) VALUES (@o, @c, @u, @d, @t, 'Unpaid')",
+                    P("@o", orderId), P("@c", custId), P("@u", UserID), P("@d", orderDate), P("@t", total))
             Dim saleId As Integer = GetLastInsertedID()
-            Execute("INSERT INTO tblcustomertransactions (custid, saleid, amount, type) VALUES (@c, @s, @a, 'Sale')",
-                    P("@c", custId), P("@s", saleId), P("@a", total))
+            Execute("INSERT INTO tblcustomertransactions (custid, saleid, amount, type, date) VALUES (@c, @s, @a, 'Sale', @d)",
+                    P("@c", custId), P("@s", saleId), P("@a", total), P("@d", orderDate))
 
             ' Credit the customer already has (a negative balance) pays for this sale first.
             ' It is recorded as a payment on the sale only: no new money came in, so it is
@@ -100,10 +103,25 @@ Module OrderLogic
         End Try
     End Function
 
+    ' Moves an order and its sale to another day, keeping the time of day.
+    Private Sub MoveOrder(orderId As Integer, orderDay As Date)
+        Dim before As Date = CDate(GetValue("SELECT orderdate FROM tblorders WHERE orderid = @o", P("@o", orderId)))
+        If before.Date = orderDay.Date Then Exit Sub
+
+        ' An evening order moved to today would otherwise land later than now.
+        Dim orderDate As Date = orderDay.Date.Add(before.TimeOfDay)
+        If orderDate > Date.Now Then orderDate = Date.Now
+
+        Execute("UPDATE tblorders SET orderdate = @d WHERE orderid = @o", P("@d", orderDate), P("@o", orderId))
+        Execute("UPDATE tblcustomertransactions SET date = @d WHERE type = 'Sale' AND saleid IN (SELECT saleid FROM tblsales WHERE orderid = @o)",
+                P("@d", orderDate), P("@o", orderId))
+        Execute("UPDATE tblsales SET saledate = @d WHERE orderid = @o", P("@d", orderDate), P("@o", orderId))
+    End Sub
+
     ' Replaces the items of a pending order. Only the difference in quantity
-    ' moves stock; the sale total and customer balance follow the new total,
-    ' and the order and sale dates stay as they were.
-    Public Sub UpdateOrder(orderId As Integer, orderType As String, lines As List(Of CartLine))
+    ' moves stock; the sale total and customer balance follow the new total.
+    ' The order and sale dates only change when the day does.
+    Public Sub UpdateOrder(orderId As Integer, orderType As String, orderDay As Date, lines As List(Of CartLine))
         Dim newTotal As Decimal = CartTotal(lines)
 
         BeginTransaction()
@@ -130,6 +148,7 @@ Module OrderLogic
                 InsertItem(orderId, line)
             Next
             Execute("UPDATE tblorders SET ordertype = @t WHERE orderid = @o", P("@t", orderType), P("@o", orderId))
+            MoveOrder(orderId, orderDay)
 
             GetQuery("SELECT saleid, custid, totalamount FROM tblsales WHERE orderid = @o", "ol_sale", P("@o", orderId))
             For Each sale As DataRow In ds.Tables("ol_sale").Rows
