@@ -172,9 +172,9 @@ Partial Class A3_Orders
         '
         Me.btnpayment.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnpayment.BackColor = System.Drawing.Color.White
-        Me.btnpayment.FlatAppearance.BorderColor = System.Drawing.Color.LimeGreen
+        Me.btnpayment.FlatAppearance.BorderColor = System.Drawing.Color.Green
         Me.btnpayment.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnpayment.ForeColor = System.Drawing.Color.LimeGreen
+        Me.btnpayment.ForeColor = System.Drawing.Color.Green
         Me.btnpayment.Location = New System.Drawing.Point(888, 105)
         Me.btnpayment.Name = "btnpayment"
         Me.btnpayment.Size = New System.Drawing.Size(237, 42)

@@ -66,7 +66,7 @@
                 Case stockqty = 0
                     item.ForeColor = Color.Red
                 Case stockqty <= reorderLevel
-                    item.ForeColor = Color.DarkOrange
+                    item.ForeColor = Color.FromArgb(163, 79, 0)
                 Case Else
                     item.ForeColor = Color.Black
             End Select

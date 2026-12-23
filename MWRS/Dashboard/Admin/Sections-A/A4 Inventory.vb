@@ -62,7 +62,7 @@
                 Case stockQty = 0
                     item.ForeColor = Color.Red
                 Case stockQty <= reorderLevel
-                    item.ForeColor = Color.DarkOrange   ' Low or critical stock
+                    item.ForeColor = Color.FromArgb(163, 79, 0)   ' Low or critical stock
             End Select
 
             lvproducts.Items.Add(item)

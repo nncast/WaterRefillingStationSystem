@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <title>MWRS for 24 px and below: the same three peaks, with a plain drop</title>
+  <g fill="#4169E1">
+    <path d="M0 10L4 3L5 5L2.5 10Z"/>
+    <path d="M16 10L12 3L11 5L13.5 10Z"/>
+    <path d="M8 2C9 4 12 7.5 12 10A4 4 0 0 1 4 10C4 7.5 7 4 8 2ZM8 8A2 2 0 0 0 8 12A2 2 0 0 0 8 8Z" fill-rule="evenodd"/>
+  </g>
+</svg>
