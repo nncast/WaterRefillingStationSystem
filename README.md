@@ -30,8 +30,9 @@ The system centralizes **sales, inventory, customer debts, and delivery records*
   <img src="assets/screenshots/sales.png" width="400" alt="A new order dated the day before"/>
   <img src="assets/screenshots/inventory.png" width="400" alt="Inventory with low stock marked"/>
   <img src="assets/screenshots/customers.png" width="400" alt="Customer records"/>
-  <img src="assets/screenshots/dialog-product.png" width="400" alt="The new product dialog"/>
   <img src="assets/screenshots/report.png" width="400" alt="The Sales report with its filters"/>
+  <img src="assets/screenshots/dialog-product.png" width="400" alt="The new product dialog"/>
+
 </p>
 
 ## Features
